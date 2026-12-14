@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0F1115" id="meta-theme-color" />
+  <meta name="description" content="Forja 55 — Plano personalizado de dieta hipercalórica leve e treino de hipertrofia (43kg → 55kg)." />
+  <title>Forja 55 • Dieta & Treino</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            graphite: {
+              950: '#0F1115',
+              900: '#14171D',
+              850: '#1A1D23',
+              800: '#232730',
+              700: '#2E3440',
+            },
+            limevolt: {
+              DEFAULT: '#B6F23A',
+              hover: '#A5E327',
+              dim: 'rgba(182, 242, 58, 0.14)',
+            },
+            amberboost: {
+              DEFAULT: '#FF8A3D',
+              dim: 'rgba(255, 138, 61, 0.14)',
+            },
+            snow: '#F4F5F7',
+          },
+          borderRadius: {
+            '2xl': '16px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0F1115;
+      --bg-card: #1A1D23;
+      --bg-elevated: #232730;
+      --text-primary: #F4F5F7;
+      --text-secondary: #9CA3AF;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent-lime: #B6F23A;
+      --accent-lime-text: #0F1115;
+      --accent-orange: #FF8A3D;
+    }
+
+    html.light {
+      --bg-primary: #F3F4F6;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F8FAFC;
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+      --border-subtle: rgba(17, 24, 39, 0.09);
+      --accent-lime: #65A30D;
+      --accent-lime-text: #FFFFFF;
+      --accent-orange: #EA580C;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 200ms ease, color 200ms ease;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 200ms ease, border-color 200ms ease;
+    }
+
+    .app-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+    }
+
+    .btn-touch {
+      min-height: 44px;
+      min-width: 44px;
+      transition: transform 150ms ease, opacity 150ms ease, background-color 180ms ease;
+    }
+
+    .btn-touch:active {
+      transform: scale(0.97);
+    }
+
+    /* Microanimação de conclusão */
+    @keyframes popCheck {
+      0% { transform: scale(0.85); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .animate-pop {
+      animation: popCheck 220ms cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-enter {
+      animation: fadeSlideIn 200ms ease-out;
+    }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.25);
+      border-radius: 9999px;
+    }
+
+    /* Anel SVG */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 250ms cubic-bezier(0.4, 0, 0.2, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row antialiased selection:bg-[#B6F23A] selection:text-[#0F1115]">
+
+  <!-- NAVEGAÇÃO LATERAL (DESKTOP md+) -->
+  <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 md:fixed md:inset-y-0 border-r border-white/10 dark:border-white/10 border-gray-200 px-4 py-6 z-30" style="background-color: var(--bg-card);">
+    <div class="flex items-center justify-between px-2 mb-8">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-[#B6F23A] text-[#0F1115] flex items-center justify-center font-extrabold text-lg shadow-sm">
+          55
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight block leading-none">FORJA 55</span>
+          <span class="text-xs opacity-65 font-medium">Hipertrofia & Leveza</span>
+        </div>
+      </div>
+      <button onclick="toggleTheme()" aria-label="Alternar tema" class="btn-touch p-2.5 rounded-2xl app-elevated flex items-center justify-center hover:opacity-80" title="Alternar Tema Claro/Escuro">
+        <span id="theme-icon-desktop"></span>
+      </button>
+    </div>
+
+    <nav class="flex-1 space-y-2" aria-label="Navegação principal">
+      <button onclick="navigateTo('hoje')" data-nav="hoje" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-sm btn-touch text-left">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Hoje</span>
+      </button>
+      <button onclick="navigateTo('dieta')" data-nav="dieta" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-sm btn-touch text-left">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        <span>Dieta & Compras</span>
+      </button>
+      <button onclick="navigateTo('treino')" data-nav="treino" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-sm btn-touch text-left">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M4 9v6"/><path d="M20 9v6"/><path d="M2 10.5v3"/><path d="M22 10.5v3"/><line x1="12" y1="6.5" x2="12" y2="17.5"/></svg>
+        <span>Treino</span>
+      </button>
+      <button onclick="navigateTo('progresso')" data-nav="progresso" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-sm btn-touch text-left">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span>Progresso (43→55kg)</span>
+      </button>
+      <button onclick="navigateTo('perfil')" data-nav="perfil" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-sm btn-touch text-left">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Perfil & Ajustes</span>
+      </button>
+    </nav>
+
+    <!-- Resumo rápido lateral -->
+    <div class="app-elevated p-4 mt-4 space-y-2">
+      <div class="flex items-center justify-between text-xs opacity-75">
+        <span>Meta de Peso</span>
+        <span class="font-bold tabular-nums" id="sidebar-weight-label">43.0 → 55.0 kg</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-black/20 dark:bg-white/10 overflow-hidden">
+        <div id="sidebar-weight-bar" class="h-full bg-[#B6F23A] rounded-full transition-all duration-300" style="width: 15%"></div>
+      </div>
+      <p class="text-[11px] opacity-65 leading-relaxed pt-1">
+        Ritmo saudável: +250 a 500 g/semana. Sem culpa, consistência diária.
+      </p>
+    </div>
+  </aside>
+
+  <!-- CABEÇALHO SUPERIOR MOBILE -->
+  <header class="md:hidden sticky top-0 z-20 px-4 py-3 flex items-center justify-between border-b backdrop-blur-md" style="background-color: rgba(15, 17, 21, 0.85); border-color: var(--border-subtle);" id="mobile-header">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-2xl bg-[#B6F23A] text-[#0F1115] flex items-center justify-center font-extrabold text-base">
+        55
+      </div>
+      <div>
+        <span class="font-extrabold text-base tracking-tight block leading-none">FORJA 55</span>
+        <span class="text-[11px] opacity-70" id="mobile-header-sub">43 kg → 55 kg</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="openRestTimerModal()" class="btn-touch px-3 py-2 rounded-2xl app-elevated text-xs font-semibold flex items-center gap-1.5" title="Cronômetro de descanso">
+        <svg class="w-4 h-4 text-[#FF8A3D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6"/><path d="M22 6l-3-3"/></svg>
+        <span id="header-timer-badge" class="tabular-nums">Timer</span>
+      </button>
+      <button onclick="toggleTheme()" aria-label="Alternar tema" class="btn-touch p-2.5 rounded-2xl app-elevated flex items-center justify-center">
+        <span id="theme-icon-mobile"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ÁREA PRINCIPAL DE CONTEÚDO -->
+  <main class="flex-1 md:pl-64 lg:pl-72 pb-28 md:pb-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-4 md:pt-8">
+      <!-- Container dinâmico da aba ativa -->
+      <div id="app-content" class="view-enter"></div>
+
+      <!-- Aviso discreto de saúde e cuidado (sempre acessível no rodapé das páginas) -->
+      <footer class="mt-10 pt-6 border-t text-xs opacity-75 space-y-2" style="border-color: var(--border-subtle);">
+        <div class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-[#FF8A3D] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p class="leading-relaxed">
+            <strong>Cuidado e Segurança:</strong> Este aplicativo é uma ferramenta de organização pessoal e não substitui acompanhamento médico ou nutricional. Mantenha seus exames periódicos em dia. Procure avaliação médica imediatamente caso apresente <strong>dor abdominal forte, fezes escurecidas/pretas, tontura repetida ou perda de peso involuntária</strong>.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- BARRA DE NAVEGAÇÃO INFERIOR (MOBILE < md) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t px-2 py-1.5 flex items-center justify-around backdrop-blur-lg" style="background-color: rgba(26, 29, 35, 0.94); border-color: var(--border-subtle);" id="mobile-bottom-nav" aria-label="Navegação inferior">
+    <button onclick="navigateTo('hoje')" data-nav="hoje" class="nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1.5 rounded-2xl btn-touch gap-1">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span class="text-[11px] font-semibold">Hoje</span>
+    </button>
+    <button onclick="navigateTo('dieta')" data-nav="dieta" class="nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1.5 rounded-2xl btn-touch gap-1">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+      <span class="text-[11px] font-semibold">Dieta</span>
+    </button>
+    <button onclick="navigateTo('treino')" data-nav="treino" class="nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1.5 rounded-2xl btn-touch gap-1">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M4 9v6"/><path d="M20 9v6"/></svg>
+      <span class="text-[11px] font-semibold">Treino</span>
+    </button>
+    <button onclick="navigateTo('progresso')" data-nav="progresso" class="nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1.5 rounded-2xl btn-touch gap-1">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      <span class="text-[11px] font-semibold">Progresso</span>
+    </button>
+    <button onclick="navigateTo('perfil')" data-nav="perfil" class="nav-btn-mobile flex-1 flex flex-col items-center justify-center py-1.5 rounded-2xl btn-touch gap-1">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="text-[11px] font-semibold">Perfil</span>
+    </button>
+  </nav>
+
+  <!-- BARRA FLUTUANTE DE CRONÔMETRO DE DESCANSO ATIVO -->
+  <div id="floating-timer-bar" class="hidden fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-80 z-40 app-card p-3.5 shadow-2xl border-2 border-[#FF8A3D]">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-[#FF8A3D]/20 text-[#FF8A3D] flex items-center justify-center font-bold">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>
+        </div>
+        <div>
+          <span class="text-[11px] uppercase tracking-wider font-bold text-[#FF8A3D] block">Descanso</span>
+          <span id="floating-timer-display" class="text-2xl font-extrabold tabular-nums leading-none">01:30</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="adjustRestTimer(-15)" class="btn-touch px-2.5 py-1.5 rounded-xl app-elevated text-xs font-bold">-15s</button>
+        <button onclick="adjustRestTimer(15)" class="btn-touch px-2.5 py-1.5 rounded-xl app-elevated text-xs font-bold">+15s</button>
+        <button onclick="stopRestTimer()" class="btn-touch p-2 rounded-xl bg-red-500/20 text-red-400 font-bold" aria-label="Fechar cronômetro">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL GENÉRICO REUTILIZÁVEL -->
+  <div id="app-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" onclick="if(event.target===this) closeModal()">
+    <div class="w-full sm:max-w-lg app-card rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto shadow-2xl view-enter" id="app-modal-body">
+      <!-- Conteúdo injetado via JS -->
+    </div>
+  </div>
+
+  <!-- TOAST DE FEEDBACK -->
+  <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-80 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <script>
+    /* ============================================================================
+       ARQUITETURA DE DADOS E ESTADO INICIAL (LOCALSTORAGE)
+       ============================================================================ */
+    const STORAGE_KEY = 'forja55_app_state_v1';
+
+    // Alimentos proibidos e regras estritas
+    const FORBIDDEN_FOODS = ['macaxeira', 'mandioca', 'aipim', 'fígado', 'figado', 'aveia', 'cebola', 'azeitona', 'cuscuz'];
+    const ALLOWED_FOODS = [
+      'Ovo', 'Frango', 'Carne bovina', 'Carne suína (pernil)', 'Peixe (sardinha)',
+      'Arroz', 'Feijão', 'Macarrão', 'Tapioca', 'Pão', 'Batata', 'Banana', 'Maçã',
+      'Leite sem lactose', 'Amendoim', 'Whey', 'Legumes leves (cenoura, abobrinha, repolho, tomate)'
+    ];
+
+    // Mapeamento de dias da semana: 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sáb
+    const DAY_NAMES = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+    const DAY_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    const DAY_TO_VARIATION = {
+      0: 'V4', // Domingo
+      1: 'V1', // Segunda
+      2: 'V2', // Terça
+      3: 'V3', // Quarta
+      4: 'V1', // Quinta
+      5: 'V2', // Sexta
+      6: 'V3'  // Sábado
+    };
+
+    // Cardápio estruturado com todas as variações V1, V2, V3, V4
+    const DEFAULT_MEALS = [
+      {
+        id: 'm1',
+        time: '06:15',
+        title: 'Café da Manhã',
+        tag: 'Em casa • Pré-trabalho',
+        kcalBase: 460,
+        variations: {
+          V1: {
+            items: ['2 pães franceses ou de forma', '2 ovos mexidos (sem óleo em excesso)', '1 banana'],
+            portions: '2 unidades de pão (~100g), 2 ovos inteiros, 1 banana média. Preparo suave para o estômago.',
+            swaps: [
+              '2 tapiocas médias com 2 ovos mexidos + 1 banana',
+              '1 pão + 1 tapioca com 2 ovos + 1 maçã',
+              '2 pães com 50g de frango desfiado + 1 banana'
+            ]
+          },
+          V2: {
+            items: ['2 tapiocas com 2 ovos', '1 banana'],
+            portions: '2 unidades de tapioca (100g goma), 2 ovos mexidos, 1 banana média.',
+            swaps: [
+              '2 pães com 2 ovos mexidos + 1 banana',
+              '2 tapiocas com 50g de frango desfiado + 1 maçã',
+              '1 pão + 1 tapioca com 2 ovos + 1 banana'
+            ]
+          },
+          V3: {
+            items: ['2 pães com carne moída', '1 maçã'],
+            portions: '2 pães (~100g), 50g de carne moída refogada sem cebola, 1 maçã.',
+            swaps: [
+              '2 pães com 2 ovos mexidos + 1 maçã',
+              '2 tapiocas com 50g de frango desfiado + 1 banana',
+              '2 pães com 50g de frango desfiado + 1 maçã'
+            ]
+          },
+          V4: {
+            items: ['1 tapioca, 1 pão, 2 ovos', '1 banana'],
+            portions: '1 tapioca (50g goma), 1 pão (50g), 2 ovos mexidos, 1 banana.',
+            swaps: [
+              '2 pães com 2 ovos + 1 banana',
+              '2 tapiocas com 2 ovos + 1 maçã',
+              '2 pães com 50g de carne moída + 1 banana'
+            ]
+          }
+        }
+      },
+      {
+        id: 'm2',
+        time: '09:30',
+        title: 'Lanche da Manhã',
+        tag: 'Trabalho • Sem ovo',
+        kcalBase: 420,
+        note: 'Todas as opções incluem 200 ml de leite sem lactose com até 2 colheres de Nescau.',
+        variations: {
+          V1: {
+            items: ['Pão com frango desfiado', '1 banana', '200 ml leite sem lactose + até 2 col. Nescau'],
+            portions: '1 pão (50g), 50g de frango desfiado temperado leve (sem cebola), 1 banana, 200 ml leite zero lactose.',
+            swaps: [
+              'Pão com 50g de frango desfiado + 1 maçã + leite zero lactose',
+              '2 pães com 30g de pasta/amendoim + leite zero lactose',
+              'Pão com 50g de sardinha amassada + 1 banana + leite zero lactose'
+            ]
+          },
+          V2: {
+            items: ['Pão com frango desfiado', '1 maçã', '200 ml leite sem lactose + até 2 col. Nescau'],
+            portions: '1 pão (50g), 50g de frango desfiado, 1 maçã, 200 ml leite zero lactose.',
+            swaps: [
+              'Pão com 50g de frango desfiado + 1 banana + leite zero lactose',
+              '2 pães com 30g de amendoim + leite zero lactose',
+              'Tapioca com 50g de frango desfiado + 1 maçã + leite zero lactose'
+            ]
+          },
+          V3: {
+            items: ['2 pães com amendoim', '200 ml leite sem lactose + até 2 col. Nescau'],
+            portions: '2 pães (100g), 30g de amendoim torrado sem pele ou pasta integral, 200 ml leite zero lactose.',
+            swaps: [
+              'Pão com 50g de frango desfiado + 1 banana + leite zero lactose',
+              'Pão com 50g de carne moída + 1 maçã + leite zero lactose',
+              '2 tapiocas com 30g de amendoim + leite zero lactose'
+            ]
+          },
+          V4: {
+            items: ['Pão com sardinha', '1 banana', '200 ml leite sem lactose + até 2 col. Nescau'],
+            portions: '1 pão (50g), 50g de sardinha (escorrida), 1 banana, 200 ml leite zero lactose.',
+            swaps: [
+              'Pão com 50g de frango desfiado + 1 banana + leite zero lactose',
+              '2 pães com 30g de amendoim + leite zero lactose',
+              'Pão com 50g de carne moída + 1 maçã + leite zero lactose'
+            ]
+          }
+        }
+      },
+      {
+        id: 'm3',
+        time: '12:00',
+        title: 'Almoço',
+        tag: 'Trabalho (Micro-ondas) • Sem ovo',
+        kcalBase: 640,
+        variations: {
+          V1: {
+            items: ['Arroz (200g)', 'Feijão (1 concha)', 'Frango (100g)', 'Legumes à vontade + 1 col. óleo'],
+            portions: 'Arroz cozido: 200g (150g na Semana 1) • Feijão: 1 concha (~100g) • Frango (coxa/sobrecoxa desossada ou peito): 100g • Legumes (cenoura, abobrinha, repolho, tomate) • 1 colher de sopa de óleo no preparo (0 na Semana 1).',
+            swaps: [
+              'Macarrão cozido (250g) + Frango (100g) + legumes',
+              'Arroz (200g) + Feijão (1 concha) + Carne moída (100g)',
+              'Batata cozida (350g) + Frango (100g) + legumes'
+            ]
+          },
+          V2: {
+            items: ['Macarrão com carne moída', 'Legumes à vontade + 1 col. óleo'],
+            portions: 'Macarrão cozido: 250g (185g na Semana 1) • Carne moída: 100g • Legumes à vontade (cenoura ralada, abobrinha, tomate sem cebola) • 1 colher de óleo (0 na Semana 1).',
+            swaps: [
+              'Arroz (200g) + Feijão (1 concha) + Carne moída (100g)',
+              'Macarrão (250g) + Frango desfiado/cubos (100g)',
+              'Arroz (200g) + Feijão (1 concha) + Frango (100g)'
+            ]
+          },
+          V3: {
+            items: ['Arroz (200g)', 'Feijão (1 concha)', 'Pernil suíno (100g)', 'Legumes à vontade + 1 col. óleo'],
+            portions: 'Arroz cozido: 200g (150g na Semana 1) • Feijão: 1 concha • Pernil magro assado/cozido: 100g • Legumes à vontade • 1 colher de óleo (0 na Semana 1).',
+            swaps: [
+              'Arroz (200g) + Feijão (1 concha) + Frango (100g)',
+              'Macarrão (250g) + Carne moída (100g)',
+              'Arroz (200g) + Feijão (1 concha) + Sardinha (100g)'
+            ]
+          },
+          V4: {
+            items: ['Arroz (200g)', 'Feijão (1 concha)', 'Sardinha (100g)', 'Legumes à vontade + 1 col. óleo'],
+            portions: 'Arroz cozido: 200g (150g na Semana 1) • Feijão: 1 concha • Sardinha: 100g • Legumes à vontade • 1 colher de óleo (0 na Semana 1).',
+            swaps: [
+              'Arroz (200g) + Feijão (1 concha) + Frango (100g)',
+              'Arroz (200g) + Feijão (1 concha) + Pernil (100g)',
+              'Macarrão (250g) + Frango (100g)'
+            ]
+          }
+        }
+      },
+      {
+        id: 'm4',
+        time: '15:00',
+        title: 'Lanche da Tarde',
+        tag: 'Trabalho • Sem ovo',
+        kcalBase: 390,
+        variations: {
+          V1: {
+            items: ['Pão com amendoim (30g)', '1 maçã'],
+            portions: '1 pão (50g), 30g de amendoim, 1 maçã média.',
+            swaps: [
+              'Pão com 50g de frango desfiado + 1 banana',
+              'Tapioca com 30g de amendoim + 1 maçã',
+              'Pão com 30g de amendoim + 1 banana'
+            ]
+          },
+          V2: {
+            items: ['Pão com amendoim (30g)', '1 banana'],
+            portions: '1 pão (50g), 30g de amendoim, 1 banana média.',
+            swaps: [
+              'Pão com 30g de amendoim + 1 maçã',
+              'Pão com 50g de frango desfiado + 1 banana',
+              'Tapioca com 50g de frango + 1 banana'
+            ]
+          },
+          V3: {
+            items: ['Pão com frango (50g)', '1 banana'],
+            portions: '1 pão (50g), 50g de frango desfiado, 1 banana média.',
+            swaps: [
+              'Pão com 30g de amendoim + 1 maçã',
+              'Pão com 50g de carne moída + 1 banana',
+              'Tapioca com 50g de frango + 1 maçã'
+            ]
+          },
+          V4: {
+            items: ['Pão com amendoim (30g)', '1 maçã'],
+            portions: '1 pão (50g), 30g de amendoim, 1 maçã média.',
+            swaps: [
+              'Pão com 50g de frango + 1 banana',
+              'Pão com 30g de amendoim + 1 banana',
+              'Tapioca com 30g de amendoim + 1 maçã'
+            ]
+          }
+        }
+      },
+      {
+        id: 'm5',
+        time: '17:20',
+        title: 'Pré-Treino Rápido',
+        tag: 'Saída do trabalho • Energia leve',
+        kcalBase: 210,
+        variations: {
+          V1: {
+            items: ['1 banana', 'Meio pão'],
+            portions: '1 banana média + 1/2 pão (25g). Digestão rápida para treinar às 17:50 sem pesar no estômago.',
+            swaps: [
+              '2 bananas médias',
+              '1 maçã + meio pão',
+              '1 tapioca pequena pura ou com mel/banana'
+            ]
+          },
+          V2: {
+            items: ['1 maçã', 'Meio pão'],
+            portions: '1 maçã média + 1/2 pão (25g).',
+            swaps: [
+              '1 banana + meio pão',
+              '2 bananas médias',
+              '1 tapioca pequena + 1 banana'
+            ]
+          },
+          V3: {
+            items: ['2 bananas'],
+            portions: '2 bananas médias (prata ou nanica). Carboidrato de fácil absorção.',
+            swaps: [
+              '1 banana + meio pão',
+              '1 maçã + meio pão',
+              '1 banana + 1 tapioca pequena'
+            ]
+          },
+          V4: {
+            items: ['1 banana', 'Meio pão'],
+            portions: '1 banana média + 1/2 pão (25g).',
+            swaps: [
+              '2 bananas médias',
+              '1 maçã + meio pão',
+              '1 tapioca pequena + 1 maçã'
+            ]
+          }
+        }
+      },
+      {
+        id: 'm6',
+        time: '19:30',
+        title: 'Jantar Pós-Treino',
+        tag: 'Em casa • Recuperação muscular',
+        kcalBase: 610,
+        variations: {
+          V1: {
+            items: ['Macarrão com frango', 'Legumes à vontade + 1 col. óleo'],
+            portions: 'Macarrão cozido: 250g (185g na Semana 1) • Frango: 100g • Legumes à vontade (cenoura, abobrinha, repolho, tomate) • 1 colher de óleo (0 na Semana 1).',
+            swaps: [
+              'Arroz (200g) + Feijão (1 concha) + Frango (100g)',
+              'Batata cozida/assada (350g) + Frango (100g)',
+              'Macarrão (250g) + Carne moída (100g)'
+            ]
+          },
+          V2: {
+            items: ['Arroz, feijão e frango', 'Legumes à vontade + 1 col. óleo'],
+            portions: 'Arroz cozido: 200g (150g na Semana 1) • Feijão: 1 concha • Frango: 100g • Legumes à vontade • 1 colher de óleo (0 na Semana 1).',
+            swaps: [
+              'Macarrão (250g) + Frango (100g)',
+              'Batata (350g) + Frango (100g)',
+              'Arroz (200g) + Feijão (1 concha) + Carne moída (100g)'
+            ]
+          },
+          V3: {
+            items: ['Batata com frango', 'Legumes à vontade + 1 col. óleo'],
+            portions: 'Batata inglesa cozida/purê leve: 350g (260g na Semana 1) • Frango: 100g • Legumes à vontade • 1 colher de óleo (0 na Semana 1).',
+            swaps: [
+              'Arroz (200g) + Feijão (1 concha) + Frango (100g)',
+              'Macarrão (250g) + Frango (100g)',
+              'Batata (350g) + Carne moída (100g)'
+            ]
+          },
+          V4: {
+            items: ['Macarrão com carne moída', 'Legumes à vontade + 1 col. óleo'],
+            portions: 'Macarrão cozido: 250g (185g na Semana 1) • Carne moída: 100g • Legumes à vontade • 1 colher de óleo (0 na Semana 1).',
+            swaps: [
+              'Arroz (200g) + Feijão (1 concha) + Carne moída (100g)',
+              'Macarrão (250g) + Frango (100g)',
+              'Batata (350g) + Frango (100g)'
+            ]
+          }
+        }
+      },
+      {
+        id: 'm7',
+        time: '22:00',
+        title: 'Ceia Proteica',
+        tag: 'Antes de dormir • Sem Nescau',
+        kcalBase: 270,
+        note: '200 ml de leite sem lactose (sem Nescau para não atrapalhar o sono nem irritar o estômago).',
+        variations: {
+          V1: {
+            items: ['1 dose de Whey Protein', '200 ml de leite sem lactose', '1 banana'],
+            portions: '1 scoop Whey (~30g) batido com 200 ml leite zero lactose + 1 banana.',
+            swaps: [
+              '1 dose de Whey + 200 ml leite zero lactose + 1 maçã',
+              '2 ovos mexidos + 1 banana + 200 ml leite zero lactose',
+              '1 pão + 50g de frango + 200 ml leite zero lactose'
+            ]
+          },
+          V2: {
+            items: ['1 dose de Whey Protein', '200 ml de leite sem lactose', '1 maçã'],
+            portions: '1 scoop Whey (~30g) + 200 ml leite zero lactose + 1 maçã.',
+            swaps: [
+              '1 dose de Whey + 200 ml leite zero lactose + 1 banana',
+              '2 ovos mexidos + 1 maçã + 200 ml leite zero lactose',
+              '1 tapioca + 50g de frango + 200 ml leite zero lactose'
+            ]
+          },
+          V3: {
+            items: ['1 dose de Whey Protein', '200 ml de leite sem lactose', '1 banana'],
+            portions: '1 scoop Whey (~30g) + 200 ml leite zero lactose + 1 banana.',
+            swaps: [
+              '1 dose de Whey + 200 ml leite zero lactose + 1 maçã',
+              '2 ovos mexidos + 1 banana + 200 ml leite zero lactose',
+              '1 pão + 50g de frango + 200 ml leite zero lactose'
+            ]
+          },
+          V4: {
+            items: ['1 dose de Whey Protein', '200 ml de leite sem lactose', '1 maçã'],
+            portions: '1 scoop Whey (~30g) + 200 ml leite zero lactose + 1 maçã.',
+            swaps: [
+              '1 dose de Whey + 200 ml leite zero lactose + 1 banana',
+              '2 ovos mexidos + 1 maçã + 200 ml leite zero lactose',
+              '1 tapioca + 50g de frango + 200 ml leite zero lactose'
+            ]
+          }
+        }
+      }
+    ];
+
+    // Lista de compras semanal pré-carregada com estimativas realistas dentro do orçamento de R$ 500/mês (~R$ 125/sem)
+    const DEFAULT_SHOPPING = [
+      { id: 's1', name: 'Ovos brancos/vermelhos', qty: '10 unidades', price: 8.50, checked: false },
+      { id: 's2', name: 'Coxa e sobrecoxa de frango', qty: '2 kg', price: 22.00, checked: false },
+      { id: 's3', name: 'Carne moída (patinho/acém)', qty: '550 g', price: 16.50, checked: false },
+      { id: 's4', name: 'Pernil suíno sem osso', qty: '300 g', price: 6.50, checked: false },
+      { id: 's5', name: 'Sardinha em lata', qty: '2 latas', price: 9.00, checked: false },
+      { id: 's6', name: 'Pães (francês ou forma)', qty: '28 unidades', price: 14.00, checked: false },
+      { id: 's7', name: 'Goma de tapioca hidratada', qty: '500 g', price: 4.50, checked: false },
+      { id: 's8', name: 'Arroz branco/parboilizado', qty: '500 g', price: 3.20, checked: false },
+      { id: 's9', name: 'Feijão carioca/preto', qty: '300 g', price: 2.80, checked: false },
+      { id: 's10', name: 'Macarrão espaguete/parafuso', qty: '500 g', price: 3.80, checked: false },
+      { id: 's11', name: 'Batata inglesa', qty: '700 g', price: 3.50, checked: false },
+      { id: 's12', name: 'Bananas (prata/nanica)', qty: '23 unidades', price: 9.20, checked: false },
+      { id: 's13', name: 'Maçãs', qty: '12 unidades', price: 8.40, checked: false },
+      { id: 's14', name: 'Leite zero lactose', qty: '3 Litros', price: 16.50, checked: false },
+      { id: 's15', name: 'Achocolatado Nescau (fração sem.)', qty: '1 pacote/sem', price: 3.00, checked: false },
+      { id: 's16', name: 'Amendoim torrado sem pele', qty: '250 g', price: 4.50, checked: false },
+      { id: 's17', name: 'Óleo de soja/girassol (fração sem.)', qty: '150 ml', price: 1.80, checked: false },
+      { id: 's18', name: 'Legumes (tomate, cenoura, repolho, abobrinha)', qty: 'Variados', price: 8.00, checked: false }
+    ];
+
+    // Plano de treino semanal (0=Dom a 6=Sáb)
+    const DEFAULT_WORKOUTS = {
+      1: {
+        dayName: 'Segunda-feira',
+        title: 'Pernas Completo',
+        focus: 'Base de força e estímulo anabólico geral',
+        time: '17:50',
+        duration: '50–60 min',
+        isRest: false,
+        exercises: [
+          { id: 'w1_1', name: 'Agachamento Livre ou Leg Press 45°', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 30, reps: 10}, {kg: 30, reps: 10}, {kg: 30, reps: 9}] },
+          { id: 'w1_2', name: 'Cadeira Extensora', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 25, reps: 12}, {kg: 25, reps: 11}, {kg: 25, reps: 10}] },
+          { id: 'w1_3', name: 'Mesa Flexora', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 20, reps: 11}, {kg: 20, reps: 10}, {kg: 20, reps: 10}] },
+          { id: 'w1_4', name: 'Panturrilha em Pé ou Sentado', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 35, reps: 12}, {kg: 35, reps: 12}, {kg: 35, reps: 12}] }
+        ]
+      },
+      2: {
+        dayName: 'Terça-feira',
+        title: 'Peito, Tríceps e Abdômen',
+        focus: 'Foco prioritário: Volume de peitoral e core',
+        time: '17:50',
+        duration: '55–65 min',
+        isRest: false,
+        exercises: [
+          { id: 'w2_1', name: 'Supino Reto (Barra ou Máquina)', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 20, reps: 10}, {kg: 20, reps: 9}, {kg: 20, reps: 8}] },
+          { id: 'w2_2', name: 'Supino Inclinado com Halteres', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 8, reps: 11}, {kg: 8, reps: 10}, {kg: 8, reps: 10}] },
+          { id: 'w2_3', name: 'Crucifixo (Máquina ou Halteres)', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 15, reps: 12}, {kg: 15, reps: 11}, {kg: 15, reps: 10}] },
+          { id: 'w2_4', name: 'Tríceps na Polia (Barra Reta/V)', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 15, reps: 12}, {kg: 15, reps: 12}, {kg: 15, reps: 11}] },
+          { id: 'w2_5', name: 'Abdominal na Polia (Crunch)', sets: 3, targetReps: '10 a 15', isTime: false, lastSets: [{kg: 15, reps: 14}, {kg: 15, reps: 13}, {kg: 15, reps: 12}] }
+        ]
+      },
+      3: {
+        dayName: 'Quarta-feira',
+        title: 'Descanso & Recuperação Muscular',
+        focus: 'Crescimento acontece no repouso • Mantenha a dieta V3',
+        time: '17:50',
+        duration: 'Livre',
+        isRest: true,
+        exercises: []
+      },
+      4: {
+        dayName: 'Quinta-feira',
+        title: 'Braços e Abdômen',
+        focus: 'Foco prioritário: Bíceps, tríceps e estabilidade abdominal',
+        time: '17:50',
+        duration: '45–55 min',
+        isRest: false,
+        exercises: [
+          { id: 'w4_1', name: 'Rosca Alternada com Halteres', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 7, reps: 11}, {kg: 7, reps: 10}, {kg: 7, reps: 10}] },
+          { id: 'w4_2', name: 'Tríceps Testa (Barra W ou Halteres)', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 10, reps: 10}, {kg: 10, reps: 10}, {kg: 10, reps: 9}] },
+          { id: 'w4_3', name: 'Rosca Concentrada', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 6, reps: 12}, {kg: 6, reps: 11}, {kg: 6, reps: 10}] },
+          { id: 'w4_4', name: 'Tríceps Corda na Polia', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 12, reps: 12}, {kg: 12, reps: 12}, {kg: 12, reps: 11}] },
+          { id: 'w4_5', name: 'Prancha Abdominal Isométrica', sets: 3, targetReps: '30 a 45 seg', isTime: true, lastSets: [{kg: 0, reps: 35}, {kg: 0, reps: 35}, {kg: 0, reps: 30}] }
+        ]
+      },
+      5: {
+        dayName: 'Sexta-feira',
+        title: 'Descanso & Recuperação Muscular',
+        focus: 'Hidratação, sono reparador e superávit calórico V2',
+        time: '17:50',
+        duration: 'Livre',
+        isRest: true,
+        exercises: []
+      },
+      6: {
+        dayName: 'Sábado',
+        title: 'Peito, Ombro e Abdômen',
+        focus: 'Foco prioritário: Estética superior e linha de ombros',
+        time: '10:00',
+        duration: '55–65 min',
+        isRest: false,
+        exercises: [
+          { id: 'w6_1', name: 'Supino com Halteres (Reto)', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 10, reps: 11}, {kg: 10, reps: 10}, {kg: 10, reps: 10}] },
+          { id: 'w6_2', name: 'Flexão de Braços no Solo', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 0, reps: 12}, {kg: 0, reps: 11}, {kg: 0, reps: 10}] },
+          { id: 'w6_3', name: 'Desenvolvimento com Halteres', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 7, reps: 10}, {kg: 7, reps: 10}, {kg: 7, reps: 9}] },
+          { id: 'w6_4', name: 'Elevação Lateral', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 4, reps: 12}, {kg: 4, reps: 11}, {kg: 4, reps: 11}] },
+          { id: 'w6_5', name: 'Elevação de Pernas (Paralela ou Solo)', sets: 3, targetReps: '10 a 15', isTime: false, lastSets: [{kg: 0, reps: 12}, {kg: 0, reps: 12}, {kg: 0, reps: 11}] }
+        ]
+      },
+      0: {
+        dayName: 'Domingo',
+        title: 'Costas e Bíceps',
+        focus: 'Largura dorsal, postura e pico de bíceps',
+        time: '10:00',
+        duration: '50–60 min',
+        isRest: false,
+        exercises: [
+          { id: 'w0_1', name: 'Puxada Frontal na Polia', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 25, reps: 11}, {kg: 25, reps: 10}, {kg: 25, reps: 10}] },
+          { id: 'w0_2', name: 'Remada Baixa (Triângulo)', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 25, reps: 12}, {kg: 25, reps: 11}, {kg: 25, reps: 10}] },
+          { id: 'w0_3', name: 'Remada Unilateral com Halter (Serrote)', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 10, reps: 11}, {kg: 10, reps: 11}, {kg: 10, reps: 10}] },
+          { id: 'w0_4', name: 'Rosca Direta (Barra Reta ou W)', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 12, reps: 10}, {kg: 12, reps: 9}, {kg: 12, reps: 9}] },
+          { id: 'w0_5', name: 'Rosca Martelo com Halteres', sets: 3, targetReps: '8 a 12', isTime: false, lastSets: [{kg: 7, reps: 12}, {kg: 7, reps: 11}, {kg: 7, reps: 10}] }
+        ]
+      }
+    };
+
+    // Estado inicial completo
+    function createInitialState() {
+      const todayISO = getTodayISO();
+      return {
+        theme: 'dark',
+        activeTab: 'hoje',
+        weekOneMode: false, // Adaptação gástrica: -25% carboidrato e sem óleo
+        selectedDietDay: new Date().getDay(),
+        selectedWorkoutDay: new Date().getDay(),
+        profile: {
+          name: 'Atleta Forja 55',
+          age: 25,
+          heightCm: 166,
+          startWeight: 43.0,
+          targetWeight: 55.0,
+          wakeTime: '06:00',
+          sleepTime: '23:00',
+          workStart: '08:00',
+          workEnd: '17:24',
+          budgetMonthly: 500,
+          streakDays: 6,
+          notificationsEnabled: false,
+          likes: 'Ovo, frango, carne bovina e suína, peixe, arroz, feijão, macarrão, tapioca, pão, batata, banana e maçã',
+          restrictions: 'Gastrite leve, intolerância leve à lactose. Nunca: macaxeira, fígado, aveia, cebola, azeitona, cuscuz. Sem ovo no trabalho (08:00–17:24).'
+        },
+        meals: JSON.parse(JSON.stringify(DEFAULT_MEALS)),
+        customSwaps: {}, // { 'V1_m1': 'Texto personalizado' }
+        dailyLogs: {
+          [todayISO]: {
+            completedMeals: [],
+            waterMl: 1000,
+            creatineTaken: false,
+            workoutCompleted: false
+          }
+        },
+        shopping: JSON.parse(JSON.stringify(DEFAULT_SHOPPING)),
+        workouts: JSON.parse(JSON.stringify(DEFAULT_WORKOUTS)),
+        activeWorkoutLogs: {}, // { '2026-12-14_w1_1': [{kg: 30, reps: 10, done: true}, ...] }
+        progress: {
+          weights: [
+            { date: 'Sem 1', weight: 43.0, note: 'Início da jornada' },
+            { date: 'Sem 2', weight: 43.4, note: 'Adaptação gástrica OK' },
+            { date: 'Sem 3', weight: 43.8, note: '+400g mantendo regularidade' }
+          ],
+          measurements: [
+            { date: 'Início (43 kg)', chest: 81.0, arm: 25.5, waist: 66.0 },
+            { date: 'Atual (43.8 kg)', chest: 82.2, arm: 26.3, waist: 66.5 }
+          ],
+          photos: [] // { id, date, label, dataUrl }
+        }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        // Garante merge seguro caso novas chaves existam
+        const base = createInitialState();
+        return {
+          ...base,
+          ...parsed,
+          profile: { ...base.profile, ...(parsed.profile || {}) },
+          progress: { ...base.progress, ...(parsed.progress || {}) }
+        };
+      } catch (e) {
+        console.error('Erro ao ler localStorage:', e);
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Aviso: Espaço de armazenamento cheio (remova fotos antigas se necessário).', 'warning');
+      }
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function ensureTodayLog() {
+      const key = getTodayISO();
+      if (!state.dailyLogs[key]) {
+        state.dailyLogs[key] = {
+          completedMeals: [],
+          waterMl: 0,
+          creatineTaken: false,
+          workoutCompleted: false
+        };
+      }
+      return state.dailyLogs[key];
+    }
+
+    /* ============================================================================
+       TEMA (CLARO / ESCURO) E NAVEGAÇÃO
+       ============================================================================ */
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const mobileHeader = document.getElementById('mobile-header');
+      const mobileNav = document.getElementById('mobile-bottom-nav');
+      const metaTheme = document.getElementById('meta-theme-color');
+
+      const sunIcon = `<svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+      const moonIcon = `<svg class="w-5 h-5 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+      if (state.theme === 'light') {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+        if (mobileHeader) mobileHeader.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
+        if (mobileNav) mobileNav.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+        if (metaTheme) metaTheme.setAttribute('content', '#F3F4F6');
+        document.getElementById('theme-icon-desktop').innerHTML = moonIcon;
+        document.getElementById('theme-icon-mobile').innerHTML = moonIcon;
+      } else {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
+        if (mobileHeader) mobileHeader.style.backgroundColor = 'rgba(15, 17, 21, 0.88)';
+        if (mobileNav) mobileNav.style.backgroundColor = 'rgba(26, 29, 35, 0.95)';
+        if (metaTheme) metaTheme.setAttribute('content', '#0F1115');
+        document.getElementById('theme-icon-desktop').innerHTML = sunIcon;
+        document.getElementById('theme-icon-mobile').innerHTML = sunIcon;
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+      render();
+    }
+
+    function navigateTo(tab) {
+      state.activeTab = tab;
+      saveState();
+      updateNavHighlight();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavHighlight() {
+      const isLight = state.theme === 'light';
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === state.activeTab;
+        if (active) {
+          btn.style.backgroundColor = isLight ? '#65A30D' : '#B6F23A';
+          btn.style.color = isLight ? '#FFFFFF' : '#0F1115';
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = 'inherit';
+        }
+      });
+
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        const active = btn.dataset.nav === state.activeTab;
+        if (active) {
+          btn.style.color = isLight ? '#65A30D' : '#B6F23A';
+          btn.style.backgroundColor = isLight ? 'rgba(101, 163, 13, 0.12)' : 'rgba(182, 242, 58, 0.12)';
+        } else {
+          btn.style.color = 'inherit';
+          btn.style.backgroundColor = 'transparent';
+        }
+      });
+    }
+
+    /* ============================================================================
+       HELPERS DE CÁLCULO, HORÁRIOS E REGRA DOS 3 SEGUNDOS
+       ============================================================================ */
+    function parseTimeMinutes(timeStr) {
+      const [h, m] = (timeStr || '00:00').split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function getCurrentMinutes() {
+      const now = new Date();
+      return now.getHours() * 60 + now.getMinutes();
+    }
+
+    function getLatestWeight() {
+      const arr = state.progress.weights;
+      if (!arr || arr.length === 0) return state.profile.startWeight;
+      return Number(arr[arr.length - 1].weight);
+    }
+
+    function updateSidebarSummary() {
+      const currentW = getLatestWeight();
+      const startW = Number(state.profile.startWeight);
+      const targetW = Number(state.profile.targetWeight);
+      const pct = Math.max(4, Math.min(100, ((currentW - startW) / (targetW - startW)) * 100));
+
+      const labelEl = document.getElementById('sidebar-weight-label');
+      const barEl = document.getElementById('sidebar-weight-bar');
+      const mobSub = document.getElementById('mobile-header-sub');
+
+      if (labelEl) labelEl.textContent = `${currentW.toFixed(1)} → ${targetW.toFixed(1)} kg`;
+      if (barEl) barEl.style.width = `${pct.toFixed(0)}%`;
+      if (mobSub) mobSub.textContent = `${currentW.toFixed(1)} kg • Meta ${targetW.toFixed(0)} kg`;
+    }
+
+    function getMealDisplayItems(meal, variationCode) {
+      const swapKey = `${variationCode}_${meal.id}`;
+      if (state.customSwaps[swapKey]) {
+        return [state.customSwaps[swapKey]];
+      }
+      const baseItems = meal.variations[variationCode].items;
+      if (!state.weekOneMode) return baseItems;
+
+      // Adaptação Semana 1: -25% carboidrato e sem óleo
+      return baseItems.map(item => {
+        return item
+          .replace('200g', '150g (-25%)')
+          .replace('250g', '185g (-25%)')
+          .replace('350g', '260g (-25%)')
+          .replace('1 col. óleo', 'sem óleo (Sem. 1)');
+      });
+    }
+
+    function getMealKcal(meal) {
+      return state.weekOneMode ? Math.round(meal.kcalBase * 0.85) : meal.kcalBase;
+    }
+
+    function getNextAction() {
+      const todayLog = ensureTodayLog();
+      const dayOfWeek = new Date().getDay();
+      const variation = DAY_TO_VARIATION[dayOfWeek];
+      const nowMins = getCurrentMinutes();
+      const workout = state.workouts[dayOfWeek];
+
+      // Constrói lista unificada de eventos do dia
+      const events = state.meals.map(m => ({
+        type: 'meal',
+        id: m.id,
+        time: m.time,
+        mins: parseTimeMinutes(m.time),
+        title: m.title,
+        subtitle: getMealDisplayItems(m, variation).join(' • '),
+        done: todayLog.completedMeals.includes(m.id),
+        kcal: getMealKcal(m)
+      }));
+
+      if (workout && !workout.isRest) {
+        events.push({
+          type: 'workout',
+          id: 'workout_today',
+          time: workout.time,
+          mins: parseTimeMinutes(workout.time),
+          title: `Treino: ${workout.title}`,
+          subtitle: `${workout.exercises.length} exercícios • ${workout.duration}`,
+          done: todayLog.workoutCompleted
+        });
+      }
+
+      events.sort((a, b) => a.mins - b.mins);
+
+      // 1º: Próximo evento não concluído cujo horário ainda não passou muito (tolerância de 90 min atrás)
+      let next = events.find(e => !e.done && e.mins >= nowMins - 90);
+      // 2º: Qualquer evento pendente do dia
+      if (!next) next = events.find(e => !e.done);
+      // 3º: Tudo concluído hoje!
+      return { next, events, variation };
+    }
+
+    /* ============================================================================
+       RENDERIZAÇÃO DAS 5 TELAS PRINCIPAIS
+       ============================================================================ */
+    function render() {
+      updateNavHighlight();
+      updateSidebarSummary();
+      const container = document.getElementById('app-content');
+      container.classList.remove('view-enter');
+      void container.offsetWidth;
+      container.classList.add('view-enter');
+
+      switch (state.activeTab) {
+        case 'hoje':
+          container.innerHTML = renderHojeView();
+          break;
+        case 'dieta':
+          container.innerHTML = renderDietaView();
+          break;
+        case 'treino':
+          container.innerHTML = renderTreinoView();
+          break;
+        case 'progresso':
+          container.innerHTML = renderProgressoView();
+          break;
+        case 'perfil':
+          container.innerHTML = renderPerfilView();
+          break;
+      }
+    }
+
+    /* ----------------------------------------------------------------------------
+       1. TELA HOJE (REGRA DOS 3 SEGUNDOS)
+       ---------------------------------------------------------------------------- */
+    function renderHojeView() {
+      const todayLog = ensureTodayLog();
+      const now = new Date();
+      const dayOfWeek = now.getDay();
+      const variation = DAY_TO_VARIATION[dayOfWeek];
+      const { next, events } = getNextAction();
+
+      const hour = now.getHours();
+      const greeting = hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';
+      const dateFormatted = now.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
+
+      const completedCount = todayLog.completedMeals.length;
+      const totalMeals = state.meals.length;
+      const ringRadius = 26;
+      const ringCircumference = 2 * Math.PI * ringRadius;
+      const ringOffset = ringCircumference - (completedCount / totalMeals) * ringCircumference;
+
+      const waterTarget = 2500;
+      const waterPct = Math.min(100, Math.round((todayLog.waterMl / waterTarget) * 100));
+
+      return `
+        <!-- Cabeçalho contextual -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <p class="text-xs uppercase tracking-wider font-semibold opacity-65 capitalize">${dateFormatted}</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">${greeting}!</h1>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-2xl text-xs font-extrabold tracking-wide bg-[#B6F23A]/15 text-[#65A30D] dark:text-[#B6F23A] border border-[#B6F23A]/30">
+              Cardápio ${variation}
+            </span>
+            ${state.weekOneMode ? `
+              <span class="px-3 py-1.5 rounded-2xl text-xs font-bold bg-[#FF8A3D]/15 text-[#FF8A3D] border border-[#FF8A3D]/30">
+                Semana 1 (-25% carbo)
+              </span>
+            ` : ''}
+          </div>
+        </div>
+
+        <!-- CARTÃO DE AÇÃO IMEDIATA (REGRA DOS 3 SEGUNDOS) -->
+        ${next ? `
+          <section aria-label="Próxima ação" class="app-card p-5 sm:p-6 mb-6 relative overflow-hidden border-2 border-[#B6F23A]">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1.5 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-[#B6F23A] text-[#0F1115]">
+                    <span class="w-2 h-2 rounded-full bg-[#0F1115] animate-ping"></span>
+                    Próxima Ação • ${next.time}
+                  </span>
+                  ${next.kcal ? `<span class="text-xs font-semibold opacity-70 tabular-nums">~${next.kcal} kcal</span>` : ''}
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight pt-1">${next.title}</h2>
+                <p class="text-sm opacity-85 leading-relaxed">${next.subtitle}</p>
+              </div>
+
+              <div class="flex sm:flex-col items-stretch sm:items-end gap-2 shrink-0 pt-2 sm:pt-0">
+                ${next.type === 'meal' ? `
+                  <button onclick="toggleMealDone('${next.id}')" class="btn-touch flex-1 sm:flex-initial px-6 py-3.5 rounded-2xl bg-[#B6F23A] hover:bg-[#A5E327] text-[#0F1115] font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Concluir Refeição</span>
+                  </button>
+                  <button onclick="openMealDetailModal('${next.id}', '${variation}')" class="btn-touch px-4 py-2.5 rounded-2xl app-elevated text-xs font-semibold">
+                    Porções / Trocar
+                  </button>
+                ` : `
+                  <button onclick="navigateTo('treino')" class="btn-touch flex-1 sm:flex-initial px-6 py-3.5 rounded-2xl bg-[#FF8A3D] text-[#0F1115] font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span>Abrir Treino</span>
+                  </button>
+                  <button onclick="toggleWorkoutDoneToday()" class="btn-touch px-4 py-2.5 rounded-2xl app-elevated text-xs font-semibold">
+                    Marcar Feito
+                  </button>
+                `}
+              </div>
+            </div>
+          </section>
+        ` : `
+          <section class="app-card p-6 mb-6 border-2 border-[#B6F23A]/60 text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-[#B6F23A]/20 text-[#65A30D] dark:text-[#B6F23A] flex items-center justify-center mx-auto">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h2 class="text-xl font-extrabold">Dia 100% Concluído!</h2>
+            <p class="text-sm opacity-80 max-w-md mx-auto">Todas as 7 refeições e atividades do dia foram registradas. Excelente trabalho construindo seus 55 kg.</p>
+          </section>
+        `}
+
+        <!-- INDICADORES DIÁRIOS: ANEL DE REFEIÇÕES, ÁGUA E CREATINA -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          <!-- Anel de Refeições -->
+          <div class="app-card p-4 flex items-center gap-4">
+            <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+              <svg class="w-16 h-16" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="${ringRadius}" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="6" />
+                <circle cx="32" cy="32" r="${ringRadius}" fill="none" stroke="#B6F23A" stroke-width="6" stroke-linecap="round"
+                  stroke-dasharray="${ringCircumference}" stroke-dashoffset="${ringOffset}" class="progress-ring-circle" />
+              </svg>
+              <span class="absolute text-sm font-extrabold tabular-nums">${completedCount}/${totalMeals}</span>
+            </div>
+            <div>
+              <span class="text-xs font-semibold opacity-65 block">Refeições Hoje</span>
+              <span class="text-lg font-extrabold tabular-nums">${Math.round((completedCount / totalMeals) * 100)}%</span>
+              <span class="text-xs opacity-70 block">${state.weekOneMode ? '~2.550 kcal meta' : '~3.000 kcal meta'}</span>
+            </div>
+          </div>
+
+          <!-- Hidratação -->
+          <div class="app-card p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-semibold opacity-65 block">Água (Meta 2,5 L)</span>
+                <span class="text-xl font-extrabold tabular-nums text-sky-400">${(todayLog.waterMl / 1000).toFixed(2)} L</span>
+              </div>
+              <button onclick="addWater(250)" class="btn-touch px-3.5 py-2 rounded-2xl bg-sky-500/15 text-sky-400 hover:bg-sky-500/25 font-bold text-xs flex items-center gap-1">
+                +250 ml
+              </button>
+            </div>
+            <div class="w-full h-2 rounded-full bg-black/20 dark:bg-white/10 mt-3 overflow-hidden">
+              <div class="h-full bg-sky-400 rounded-full transition-all duration-200" style="width: ${waterPct}%"></div>
+            </div>
+          </div>
+
+          <!-- Creatina 3 a 5g -->
+          <div class="app-card p-4 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-semibold opacity-65 block">Suplemento Diário</span>
+              <span class="text-base font-extrabold block">Creatina (3 a 5 g)</span>
+              <span class="text-xs opacity-70 block">Qualquer horário com água</span>
+            </div>
+            <button onclick="toggleCreatine()" class="btn-touch px-4 py-2.5 rounded-2xl font-bold text-xs flex items-center gap-1.5 ${todayLog.creatineTaken ? 'bg-[#B6F23A] text-[#0F1115] animate-pop' : 'app-elevated'}">
+              ${todayLog.creatineTaken ? `
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Tomada</span>
+              ` : `<span>Marcar</span>`}
+            </button>
+          </div>
+        </section>
+
+        <!-- LINHA DO TEMPO DO DIA -->
+        <section aria-label="Linha do tempo do dia" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold tracking-tight">Linha do Tempo de Hoje</h3>
+            <span class="text-xs opacity-65">Toque para concluir rápido</span>
+          </div>
+
+          <div class="space-y-2.5">
+            ${events.map(ev => {
+              const isNext = next && next.id === ev.id;
+              return `
+                <div class="app-card p-4 flex items-center justify-between gap-3 ${ev.done ? 'opacity-65' : ''} ${isNext ? 'ring-1 ring-[#B6F23A]/60' : ''}">
+                  <div class="flex items-start gap-3.5 min-w-0 flex-1" onclick="${ev.type === 'meal' ? `openMealDetailModal('${ev.id}', '${variation}')` : `navigateTo('treino')`}" style="cursor: pointer;">
+                    <div class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold tabular-nums shrink-0 ${ev.type === 'workout' ? 'bg-[#FF8A3D]/20 text-[#FF8A3D]' : 'app-elevated'}">
+                      ${ev.time}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-2">
+                        <h4 class="font-bold text-sm truncate ${ev.done ? 'line-through' : ''}">${ev.title}</h4>
+                        ${isNext ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-[#B6F23A]/20 text-[#65A30D] dark:text-[#B6F23A]">Agora</span>` : ''}
+                      </div>
+                      <p class="text-xs opacity-75 truncate mt-0.5">${ev.subtitle}</p>
+                    </div>
+                  </div>
+
+                  <button
+                    onclick="${ev.type === 'meal' ? `toggleMealDone('${ev.id}')` : `toggleWorkoutDoneToday()`}"
+                    aria-label="Concluir ${ev.title}"
+                    class="btn-touch w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${ev.done ? 'bg-[#B6F23A] text-[#0F1115] animate-pop' : 'app-elevated hover:border-[#B6F23A]/50'}"
+                  >
+                    ${ev.done ? `
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    ` : `
+                      <span class="w-5 h-5 rounded-full border-2 border-current opacity-40"></span>
+                    `}
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ----------------------------------------------------------------------------
+       2. TELA DIETA & LISTA DE COMPRAS
+       ---------------------------------------------------------------------------- */
+    function renderDietaView() {
+      const selDay = state.selectedDietDay;
+      const variation = DAY_TO_VARIATION[selDay];
+      const todayLog = ensureTodayLog();
+      const isToday = selDay === new Date().getDay();
+
+      // Cálculos da lista de compras
+      const weeklyTotal = state.shopping.reduce((acc, item) => acc + (Number(item.price) || 0), 0);
+      const monthlyProjected = weeklyTotal * 4;
+      const budget = Number(state.profile.budgetMonthly) || 500;
+      const budgetPct = Math.min(100, Math.round((monthlyProjected / budget) * 100));
+      const overBudget = monthlyProjected > budget;
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl font-extrabold tracking-tight">Plano Alimentar</h1>
+            <p class="text-xs opacity-70 mt-0.5">Leve para gastrite • Zero lactose • Sem ovo no trabalho (08h–17h24)</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-2xl text-xs font-extrabold bg-[#B6F23A]/15 text-[#65A30D] dark:text-[#B6F23A]">
+            ${DAY_SHORT[selDay]} = Variação ${variation}
+          </span>
+        </div>
+
+        <!-- Seletor de Dia da Semana (V1..V4) -->
+        <div class="grid grid-cols-7 gap-1.5 mb-4">
+          ${[1, 2, 3, 4, 5, 6, 0].map(d => {
+            const active = d === selDay;
+            const vCode = DAY_TO_VARIATION[d];
+            return `
+              <button onclick="selectDietDay(${d})" class="btn-touch py-2 px-1 rounded-2xl flex flex-col items-center justify-center border text-center ${active ? 'bg-[#B6F23A] text-[#0F1115] border-[#B6F23A] font-extrabold' : 'app-card opacity-85 hover:opacity-100'}">
+                <span class="text-[11px] uppercase">${DAY_SHORT[d]}</span>
+                <span class="text-xs font-extrabold mt-0.5">${vCode}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Toggle Semana 1 (Adaptação gástrica) -->
+        <div class="app-card p-4 mb-6 flex items-center justify-between gap-4">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm">Semana 1 — Adaptação Gástrica</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-lg bg-[#FF8A3D]/20 text-[#FF8A3D] font-bold">-25% carbo + sem óleo</span>
+            </div>
+            <p class="text-xs opacity-75">Reduz 1/4 de arroz, macarrão e batata e retira o óleo para conforto estomacal inicial.</p>
+          </div>
+          <button onclick="toggleWeekOneMode()" role="switch" aria-checked="${state.weekOneMode}" class="btn-touch w-14 h-8 rounded-full p-1 transition-colors shrink-0 ${state.weekOneMode ? 'bg-[#B6F23A]' : 'bg-gray-600/40'}">
+            <div class="w-6 h-6 rounded-full bg-white shadow transform transition-transform ${state.weekOneMode ? 'translate-x-6' : 'translate-x-0'}"></div>
+          </button>
+        </div>
+
+        <!-- Lista das 7 Refeições -->
+        <div class="space-y-3 mb-10">
+          ${state.meals.map(meal => {
+            const items = getMealDisplayItems(meal, variation);
+            const done = isToday && todayLog.completedMeals.includes(meal.id);
+            const hasCustomSwap = Boolean(state.customSwaps[`${variation}_${meal.id}`]);
+
+            return `
+              <div class="app-card p-4 sm:p-5 ${done ? 'border-[#B6F23A]/50' : ''}">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="space-y-1 flex-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button onclick="openEditMealTimeModal('${meal.id}')" class="px-2.5 py-1 rounded-xl app-elevated text-xs font-extrabold tabular-nums hover:border-[#B6F23A]" title="Editar horário">
+                        ${meal.time} ✎
+                      </button>
+                      <h3 class="font-extrabold text-base">${meal.title}</h3>
+                      <span class="text-xs opacity-65 tabular-nums">~${getMealKcal(meal)} kcal</span>
+                      ${hasCustomSwap ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FF8A3D]/20 text-[#FF8A3D]">Troca ativa</span>` : ''}
+                    </div>
+                    <p class="text-[11px] opacity-60">${meal.tag}</p>
+                  </div>
+
+                  ${isToday ? `
+                    <button onclick="toggleMealDone('${meal.id}')" class="btn-touch px-3.5 py-2 rounded-2xl text-xs font-extrabold flex items-center gap-1.5 ${done ? 'bg-[#B6F23A] text-[#0F1115]' : 'app-elevated'}">
+                      ${done ? '✓ Feita' : 'Concluir'}
+                    </button>
+                  ` : ''}
+                </div>
+
+                <ul class="mt-3 space-y-1.5">
+                  ${items.map(it => `
+                    <li class="flex items-center gap-2 text-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#B6F23A] shrink-0"></span>
+                      <span>${it}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+
+                ${meal.note ? `<p class="text-xs text-[#FF8A3D] mt-2.5 font-medium">${meal.note}</p>` : ''}
+
+                <div class="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t" style="border-color: var(--border-subtle);">
+                  <button onclick="openMealDetailModal('${meal.id}', '${variation}')" class="btn-touch px-3.5 py-2 rounded-xl app-elevated text-xs font-semibold flex items-center gap-1.5">
+                    <svg class="w-4 h-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <span>Ver porções</span>
+                  </button>
+                  <button onclick="openSwapModal('${meal.id}', '${variation}')" class="btn-touch px-3.5 py-2 rounded-xl app-elevated text-xs font-semibold flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-[#B6F23A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                    <span>Trocar alimento</span>
+                  </button>
+                  ${hasCustomSwap ? `
+                    <button onclick="resetMealSwap('${meal.id}', '${variation}')" class="btn-touch px-3 py-2 rounded-xl text-xs font-semibold text-red-400">
+                      Restaurar original
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- LISTA DE COMPRAS SEMANAL + ORÇAMENTO R$ 500/MÊS -->
+        <section aria-label="Lista de compras semanal" class="app-card p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-extrabold tracking-tight">Lista de Compras Semanal</h2>
+              <p class="text-xs opacity-70 mt-0.5">Edite os preços do seu mercado para acompanhar a meta de R$ ${budget}/mês.</p>
+            </div>
+            <button onclick="resetShoppingChecks()" class="btn-touch px-3.5 py-2 rounded-xl app-elevated text-xs font-semibold">
+              Desmarcar tudo
+            </button>
+          </div>
+
+          <!-- Painel de Orçamento -->
+          <div class="app-elevated p-4 space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div>
+                <span class="text-[11px] uppercase font-semibold opacity-65 block">Gasto na Semana</span>
+                <span class="text-xl font-extrabold tabular-nums">R$ ${weeklyTotal.toFixed(2).replace('.', ',')}</span>
+              </div>
+              <div>
+                <span class="text-[11px] uppercase font-semibold opacity-65 block">Projeção Mensal (×4)</span>
+                <span class="text-xl font-extrabold tabular-nums ${overBudget ? 'text-red-400' : 'text-[#65A30D] dark:text-[#B6F23A]'}">
+                  R$ ${monthlyProjected.toFixed(2).replace('.', ',')}
+                </span>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <span class="text-[11px] uppercase font-semibold opacity-65 block">Orçamento Mensal</span>
+                <span class="text-xl font-extrabold tabular-nums">R$ ${budget.toFixed(2).replace('.', ',')}</span>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="w-full h-2.5 rounded-full bg-black/20 dark:bg-white/10 overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300 ${overBudget ? 'bg-red-400' : 'bg-[#B6F23A]'}" style="width: ${budgetPct}%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] opacity-75">
+                <span>${budgetPct}% do orçamento mensal utilizado</span>
+                <span>${overBudget ? 'Acima da meta — ajuste cortes de carne/frutas' : `Sobra estimada: R$ ${(budget - monthlyProjected).toFixed(2).replace('.', ',')}/mês`}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Itens da Lista -->
+          <div class="divide-y" style="border-color: var(--border-subtle);">
+            ${state.shopping.map((item, idx) => `
+              <div class="py-3 flex items-center justify-between gap-3">
+                <label class="flex items-center gap-3 flex-1 min-w-0 cursor-pointer min-h-[44px]">
+                  <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleShoppingItem(${idx})"
+                    class="w-5 h-5 rounded-md accent-[#B6F23A] shrink-0 cursor-pointer" />
+                  <div class="min-w-0">
+                    <span class="text-sm font-semibold block truncate ${item.checked ? 'line-through opacity-55' : ''}">${item.name}</span>
+                    <span class="text-xs opacity-65">${item.qty}</span>
+                  </div>
+                </label>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-xs opacity-60 font-semibold">R$</span>
+                  <input
+                    type="number"
+                    step="0.10"
+                    min="0"
+                    value="${item.price}"
+                    onchange="updateShoppingPrice(${idx}, this.value)"
+                    aria-label="Preço de ${item.name}"
+                    class="w-20 px-2.5 py-2 rounded-xl app-elevated text-right text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-[#B6F23A]"
+                  />
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ----------------------------------------------------------------------------
+       3. TELA TREINO (ESTILO HEVY / STRONG)
+       ---------------------------------------------------------------------------- */
+    function renderTreinoView() {
+      const selDay = state.selectedWorkoutDay;
+      const workout = state.workouts[selDay];
+      const todayISO = getTodayISO();
+      const isToday = selDay === new Date().getDay();
+      const todayLog = ensureTodayLog();
+      const isWeekend = selDay === 0 || selDay === 6;
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl font-extrabold tracking-tight">Ficha de Treino</h1>
+            <p class="text-xs opacity-70 mt-0.5">Foco: Peito, Braços e Abdômen • Sobrecarga progressiva</p>
+          </div>
+          <button onclick="openRestTimerModal()" class="btn-touch px-4 py-2.5 rounded-2xl bg-[#FF8A3D]/15 text-[#FF8A3D] font-bold text-xs flex items-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>
+            <span>Descanso (90s)</span>
+          </button>
+        </div>
+
+        <!-- Seletor de Dia da Semana -->
+        <div class="grid grid-cols-7 gap-1.5 mb-5">
+          ${[1, 2, 3, 4, 5, 6, 0].map(d => {
+            const active = d === selDay;
+            const w = state.workouts[d];
+            return `
+              <button onclick="selectWorkoutDay(${d})" class="btn-touch py-2 px-1 rounded-2xl flex flex-col items-center justify-center border text-center ${active ? 'bg-[#B6F23A] text-[#0F1115] border-[#B6F23A] font-extrabold' : 'app-card opacity-85'}">
+                <span class="text-[11px] uppercase">${DAY_SHORT[d]}</span>
+                <span class="text-[10px] font-bold mt-0.5">${w.isRest ? 'Off' : 'Treino'}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Cabeçalho do Treino do Dia -->
+        <div class="app-card p-5 mb-5">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#FF8A3D]">${workout.dayName}</span>
+                <span class="text-xs opacity-65">•</span>
+                ${isWeekend ? `
+                  <button onclick="openEditWorkoutTimeModal(${selDay})" class="px-2.5 py-0.5 rounded-lg app-elevated text-xs font-bold tabular-nums hover:border-[#B6F23A]" title="Editar horário de fim de semana">
+                    ${workout.time} ✎
+                  </button>
+                ` : `
+                  <span class="text-xs font-bold tabular-nums opacity-80">${workout.time} (${workout.duration})</span>
+                `}
+              </div>
+              <h2 class="text-xl font-extrabold tracking-tight">${workout.title}</h2>
+              <p class="text-xs opacity-75">${workout.focus}</p>
+            </div>
+
+            ${!workout.isRest && isToday ? `
+              <button onclick="toggleWorkoutDoneToday()" class="btn-touch px-5 py-3 rounded-2xl font-extrabold text-xs flex items-center gap-2 ${todayLog.workoutCompleted ? 'bg-[#B6F23A] text-[#0F1115]' : 'app-elevated border border-[#B6F23A]/40'}">
+                ${todayLog.workoutCompleted ? '✓ Treino Concluído' : 'Concluir Treino'}
+              </button>
+            ` : ''}
+          </div>
+        </div>
+
+        ${workout.isRest ? `
+          <div class="app-card p-8 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center mx-auto">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/></svg>
+            </div>
+            <h3 class="text-lg font-extrabold">Dia Estratégico de Descanso</h3>
+            <p class="text-sm opacity-80 max-w-md mx-auto leading-relaxed">
+              Para quem pesa 43 kg e busca hipertrofia, descansar na quarta e na sexta evita gasto calórico excessivo e permite que peito, braços e abdômen se recuperem mais fortes.
+            </p>
+          </div>
+        ` : `
+          <div class="space-y-4">
+            ${workout.exercises.map(ex => {
+              const logKey = `${todayISO}_${ex.id}`;
+              if (!state.activeWorkoutLogs[logKey]) {
+                state.activeWorkoutLogs[logKey] = ex.lastSets.map(s => ({
+                  kg: s.kg,
+                  reps: s.reps,
+                  done: false
+                }));
+              }
+              const currentSets = state.activeWorkoutLogs[logKey];
+
+              // Verifica regra de progressão: todas as 3 séries atingiram >= 12 reps (ou >= 45s na prancha) e estão marcadas
+              const targetThreshold = ex.isTime ? 45 : 12;
+              const allHitMax = currentSets.every(s => s.done && Number(s.reps) >= targetThreshold);
+
+              return `
+                <div class="app-card p-4 sm:p-5 space-y-3.5">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h3 class="font-extrabold text-base">${ex.name}</h3>
+                      <p class="text-xs opacity-70 mt-0.5">Meta: <strong>${ex.sets} séries de ${ex.targetReps}</strong></p>
+                    </div>
+                    ${allHitMax ? `
+                      <span class="px-3 py-1 rounded-xl text-xs font-extrabold bg-[#B6F23A] text-[#0F1115] animate-pop">
+                        ${ex.isTime ? '↑ Evoluir para 50s!' : '↑ Sugerir +1 a 2 kg no próximo!'}
+                      </span>
+                    ` : ''}
+                  </div>
+
+                  <!-- Tabela de Séries estilo Hevy/Strong -->
+                  <div class="space-y-2">
+                    <div class="grid grid-cols-12 gap-2 text-[11px] uppercase font-bold opacity-55 px-1">
+                      <div class="col-span-2">Série</div>
+                      <div class="col-span-3">Anterior</div>
+                      <div class="col-span-3 text-center">${ex.isTime ? 'Extra (kg)' : 'Carga (kg)'}</div>
+                      <div class="col-span-2 text-center">${ex.isTime ? 'Segs' : 'Reps'}</div>
+                      <div class="col-span-2 text-right">Feito</div>
+                    </div>
+
+                    ${currentSets.map((setObj, sIdx) => {
+                      const prev = ex.lastSets[sIdx] || { kg: 0, reps: 10 };
+                      return `
+                        <div class="grid grid-cols-12 gap-2 items-center p-1.5 rounded-2xl ${setObj.done ? 'bg-[#B6F23A]/10' : 'app-elevated'}">
+                          <div class="col-span-2 font-extrabold text-sm pl-2 tabular-nums">${sIdx + 1}</div>
+                          <div class="col-span-3 text-xs opacity-70 tabular-nums">
+                            ${ex.isTime ? `${prev.reps}s` : `${prev.kg}kg × ${prev.reps}`}
+                          </div>
+                          <div class="col-span-3">
+                            <input type="number" step="0.5" min="0" value="${setObj.kg}"
+                              onchange="updateSetLog('${logKey}', ${sIdx}, 'kg', this.value)"
+                              aria-label="Carga série ${sIdx + 1}"
+                              class="w-full py-2 px-1 rounded-xl bg-black/20 dark:bg-black/30 text-center text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-[#B6F23A]" />
+                          </div>
+                          <div class="col-span-2">
+                            <input type="number" step="1" min="0" value="${setObj.reps}"
+                              onchange="updateSetLog('${logKey}', ${sIdx}, 'reps', this.value)"
+                              aria-label="Repetições série ${sIdx + 1}"
+                              class="w-full py-2 px-1 rounded-xl bg-black/20 dark:bg-black/30 text-center text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-[#B6F23A]" />
+                          </div>
+                          <div class="col-span-2 flex justify-end">
+                            <button onclick="toggleSetDone('${ex.id}', '${logKey}', ${sIdx})"
+                              aria-label="Concluir série ${sIdx + 1}"
+                              class="btn-touch w-10 h-10 rounded-xl flex items-center justify-center ${setObj.done ? 'bg-[#B6F23A] text-[#0F1115] animate-pop' : 'bg-black/20 dark:bg-white/10'}">
+                              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    /* ----------------------------------------------------------------------------
+       4. TELA PROGRESSO (43 KG → 55 KG, MEDIDAS E FOTOS)
+       ---------------------------------------------------------------------------- */
+    function renderProgressoView() {
+      const weights = state.progress.weights;
+      const currentW = getLatestWeight();
+      const startW = Number(state.profile.startWeight);
+      const targetW = Number(state.profile.targetWeight);
+      const gained = (currentW - startW).toFixed(1);
+      const remaining = Math.max(0, targetW - currentW).toFixed(1);
+
+      // Verifica estagnação nas últimas 2 semanas (se houver >= 3 registros e ganho < 0.25kg nas últimas 2 entradas)
+      let stagnationAlert = false;
+      if (weights.length >= 3) {
+        const wLast = Number(weights[weights.length - 1].weight);
+        const wTwoWeeksAgo = Number(weights[weights.length - 3].weight);
+        if ((wLast - wTwoWeeksAgo) < 0.25) {
+          stagnationAlert = true;
+        }
+      }
+
+      // Gera gráfico SVG responsivo da jornada 43 kg -> 55 kg
+      const chartSvg = buildWeightChartSVG(weights, startW, targetW);
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl font-extrabold tracking-tight">Evolução Corporal</h1>
+            <p class="text-xs opacity-70 mt-0.5">Meta saudável: +250 a 500 g por semana em jejum</p>
+          </div>
+          <div class="px-3.5 py-2 rounded-2xl app-card flex items-center gap-2">
+            <span class="text-base">🔥</span>
+            <span class="text-xs font-extrabold tabular-nums">${state.profile.streakDays} dias de consistência</span>
+          </div>
+        </div>
+
+        ${stagnationAlert ? `
+          <div class="app-card p-4 mb-5 border-2 border-[#FF8A3D] bg-[#FF8A3D]/10 flex items-start gap-3">
+            <svg class="w-5 h-5 text-[#FF8A3D] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div class="text-xs space-y-1">
+              <p class="font-extrabold text-sm text-[#FF8A3D]">Platô detectado nas últimas 2 semanas</p>
+              <p class="opacity-90 leading-relaxed">Seu peso variou menos de 250 g nas últimas 2 semanas. Sugestão: adicione <strong>+50 g de arroz/macarrão no almoço</strong> ou <strong>+1 banana com 15 g de amendoim</strong> no lanche da tarde.</p>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Cards de Resumo Numérico -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="app-card p-4">
+            <span class="text-[11px] uppercase font-semibold opacity-65 block">Peso Atual</span>
+            <span class="text-2xl font-extrabold tabular-nums text-[#65A30D] dark:text-[#B6F23A]">${currentW.toFixed(1)} <small class="text-xs font-bold">kg</small></span>
+          </div>
+          <div class="app-card p-4">
+            <span class="text-[11px] uppercase font-semibold opacity-65 block">Ganho Total</span>
+            <span class="text-2xl font-extrabold tabular-nums">${Number(gained) >= 0 ? '+' : ''}${gained} <small class="text-xs font-bold">kg</small></span>
+          </div>
+          <div class="app-card p-4">
+            <span class="text-[11px] uppercase font-semibold opacity-65 block">Faltam</span>
+            <span class="text-2xl font-extrabold tabular-nums">${remaining} <small class="text-xs font-bold">kg</small></span>
+          </div>
+        </div>
+
+        <!-- Gráfico de Peso 43 -> 55 kg -->
+        <section class="app-card p-5 mb-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-extrabold text-base">Curva de Peso (43 kg → 55 kg)</h2>
+              <p class="text-xs opacity-65">Pese-se 1x por semana, ao acordar, em jejum e após ir ao banheiro.</p>
+            </div>
+            <button onclick="openAddWeightModal()" class="btn-touch px-4 py-2.5 rounded-2xl bg-[#B6F23A] text-[#0F1115] font-extrabold text-xs">
+              + Registrar Peso
+            </button>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            ${chartSvg}
+          </div>
+
+          <!-- Histórico recente -->
+          <div class="divide-y pt-2" style="border-color: var(--border-subtle);">
+            ${weights.slice().reverse().slice(0, 5).map((entry, idx) => `
+              <div class="py-2.5 flex items-center justify-between text-xs">
+                <div>
+                  <span class="font-bold">${entry.date}</span>
+                  ${entry.note ? `<span class="opacity-65 ml-2">• ${entry.note}</span>` : ''}
+                </div>
+                <span class="font-extrabold text-sm tabular-nums">${Number(entry.weight).toFixed(1)} kg</span>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Medidas Corporais (Peito, Braço, Cintura) -->
+        <section class="app-card p-5 mb-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-extrabold text-base">Medidas Corporais (cm)</h2>
+              <p class="text-xs opacity-65">Acompanhe o crescimento de peito e braços.</p>
+            </div>
+            <button onclick="openAddMeasurementModal()" class="btn-touch px-4 py-2.5 rounded-2xl app-elevated font-bold text-xs">
+              + Novas Medidas
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${state.progress.measurements.slice().reverse().map(m => `
+              <div class="app-elevated p-4 space-y-2">
+                <span class="text-xs font-extrabold text-[#FF8A3D] block">${m.date}</span>
+                <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                  <div>
+                    <span class="text-[11px] opacity-65 block">Peito</span>
+                    <span class="text-base font-extrabold tabular-nums">${m.chest} cm</span>
+                  </div>
+                  <div>
+                    <span class="text-[11px] opacity-65 block">Braço</span>
+                    <span class="text-base font-extrabold tabular-nums">${m.arm} cm</span>
+                  </div>
+                  <div>
+                    <span class="text-[11px] opacity-65 block">Cintura</span>
+                    <span class="text-base font-extrabold tabular-nums">${m.waist} cm</span>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Fotos de Evolução (Opcionais, salvas localmente) -->
+        <section class="app-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-extrabold text-base">Fotos de Progresso (Privado)</h2>
+              <p class="text-xs opacity-65">Armazenadas somente no seu aparelho (localStorage).</p>
+            </div>
+            <label class="btn-touch px-4 py-2.5 rounded-2xl app-elevated font-bold text-xs cursor-pointer flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Adicionar Foto</span>
+              <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden" />
+            </label>
+          </div>
+
+          ${state.progress.photos.length === 0 ? `
+            <p class="text-xs opacity-65 py-4 text-center">Nenhuma foto adicionada ainda. Tire fotos mensais no mesmo horário e iluminação para comparar.</p>
+          ` : `
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              ${state.progress.photos.map((p, idx) => `
+                <div class="app-elevated overflow-hidden relative group">
+                  <img src="${p.dataUrl}" alt="${p.label}" class="w-full h-44 object-cover" />
+                  <div class="p-2.5 flex items-center justify-between text-xs">
+                    <span class="font-bold truncate">${p.label}</span>
+                    <button onclick="deletePhoto(${idx})" class="text-red-400 font-bold px-2 py-1">Excluir</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function buildWeightChartSVG(weights, startW, targetW) {
+      const width = 620;
+      const height = 210;
+      const padL = 42;
+      const padR = 24;
+      const padT = 20;
+      const padB = 32;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+
+      const minY = Math.min(42, startW - 1);
+      const maxY = Math.max(56, targetW + 1);
+
+      const getY = (w) => padT + plotH - ((w - minY) / (maxY - minY)) * plotH;
+      const getX = (i, total) => total <= 1 ? padL + plotW / 2 : padL + (i / (total - 1)) * plotW;
+
+      const points = weights.map((item, i) => `${getX(i, weights.length).toFixed(1)},${getY(Number(item.weight)).toFixed(1)}`).join(' ');
+      const targetY = getY(targetW).toFixed(1);
+
+      return `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto min-w-[320px]">
+          <!-- Linhas guia horizontais -->
+          ${[43, 47, 51, 55].map(val => {
+            const y = getY(val).toFixed(1);
+            return `
+              <line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4" />
+              <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="currentColor" opacity="0.6" font-size="11" font-weight="600">${val}kg</text>
+            `;
+          }).join('')}
+
+          <!-- Linha de Meta 55kg -->
+          <line x1="${padL}" y1="${targetY}" x2="${width - padR}" y2="${targetY}" stroke="#FF8A3D" stroke-width="1.5" stroke-dasharray="6 4" />
+          <text x="${width - padR}" y="${Number(targetY) - 6}" text-anchor="end" fill="#FF8A3D" font-size="10" font-weight="700">META ${targetW} KG</text>
+
+          <!-- Linha de Evolução -->
+          ${weights.length > 1 ? `
+            <polyline fill="none" stroke="#B6F23A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${points}" />
+          ` : ''}
+
+          <!-- Pontos -->
+          ${weights.map((item, i) => {
+            const cx = getX(i, weights.length).toFixed(1);
+            const cy = getY(Number(item.weight)).toFixed(1);
+            return `
+              <circle cx="${cx}" cy="${cy}" r="5.5" fill="#0F1115" stroke="#B6F23A" stroke-width="3" />
+              <text x="${cx}" y="${Number(cy) - 10}" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">${Number(item.weight).toFixed(1)}</text>
+              <text x="${cx}" y="${height - 10}" text-anchor="middle" fill="currentColor" opacity="0.65" font-size="10">${item.date}</text>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    /* ----------------------------------------------------------------------------
+       5. TELA PERFIL, NOTIFICAÇÕES, BACKUP & CUIDADOS
+       ---------------------------------------------------------------------------- */
+    function renderPerfilView() {
+      const p = state.profile;
+      const bmi = (getLatestWeight() / Math.pow(p.heightCm / 100, 2)).toFixed(1);
+
+      return `
+        <div class="mb-5">
+          <h1 class="text-2xl font-extrabold tracking-tight">Perfil & Configurações</h1>
+          <p class="text-xs opacity-70 mt-0.5">Personalize seus horários, orçamento, lembretes e backup offline.</p>
+        </div>
+
+        <!-- Dados Pessoais e Rotina -->
+        <form onsubmit="saveProfileForm(event)" class="app-card p-5 sm:p-6 space-y-4 mb-6">
+          <div class="flex items-center justify-between">
+            <h2 class="font-extrabold text-base">Dados Pessoais & Rotina</h2>
+            <span class="px-3 py-1 rounded-xl app-elevated text-xs font-bold tabular-nums">IMC atual: ${bmi}</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="text-xs font-semibold opacity-70 block mb-1">Idade</label>
+              <input type="number" name="age" value="${p.age}" class="w-full px-3 py-2.5 rounded-xl app-elevated text-sm font-bold tabular-nums" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold opacity-70 block mb-1">Altura (cm)</label>
+              <input type="number" name="heightCm" value="${p.heightCm}" class="w-full px-3 py-2.5 rounded-xl app-elevated text-sm font-bold tabular-nums" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold opacity-70 block mb-1">Meta de Peso (kg)</label>
+              <input type="number" step="0.1" name="targetWeight" value="${p.targetWeight}" class="w-full px-3 py-2.5 rounded-xl app-elevated text-sm font-bold tabular-nums" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold opacity-70 block mb-1">Acordar</label>
+              <input type="time" name="wakeTime" value="${p.wakeTime}" class="w-full px-3 py-2.5 rounded-xl app-elevated text-sm font-bold tabular-nums" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold opacity-70 block mb-1">Dormir</label>
+              <input type="time" name="sleepTime" value="${p.sleepTime}" class="w-full px-3 py-2.5 rounded-xl app-elevated text-sm font-bold tabular-nums" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold opacity-70 block mb-1">Orçamento/Mês (R$)</label>
+              <input type="number" name="budgetMonthly" value="${p.budgetMonthly}" class="w-full px-3 py-2.5 rounded-xl app-elevated text-sm font-bold tabular-nums" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold opacity-70 block mb-1">Início Trabalho (Sem ovo)</label>
+              <input type="time" name="workStart" value="${p.workStart}" class="w-full px-3 py-2.5 rounded-xl app-elevated text-sm font-bold tabular-nums" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold opacity-70 block mb-1">Fim Trabalho</label>
+              <input type="time" name="workEnd" value="${p.workEnd}" class="w-full px-3 py-2.5 rounded-xl app-elevated text-sm font-bold tabular-nums" />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold opacity-70 block mb-1">Alimentos Preferidos</label>
+            <textarea name="likes" rows="2" class="w-full px-3 py-2.5 rounded-xl app-elevated text-xs leading-relaxed">${p.likes}</textarea>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold opacity-70 block mb-1">Restrições Gástricas & Alimentos Bloqueados</label>
+            <textarea name="restrictions" rows="2" class="w-full px-3 py-2.5 rounded-xl app-elevated text-xs leading-relaxed">${p.restrictions}</textarea>
+          </div>
+
+          <button type="submit" class="btn-touch w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#B6F23A] text-[#0F1115] font-extrabold text-sm">
+            Salvar Alterações
+          </button>
+        </form>
+
+        <!-- Lembretes e Notificações do Navegador -->
+        <section class="app-card p-5 sm:p-6 space-y-3 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-extrabold text-base">Lembretes de Refeições & Treino</h2>
+              <p class="text-xs opacity-70 mt-0.5">Alertas locais no horário de cada refeição e treino.</p>
+            </div>
+            <button onclick="requestBrowserNotifications()" class="btn-touch px-4 py-2.5 rounded-2xl ${p.notificationsEnabled ? 'bg-[#B6F23A] text-[#0F1115]' : 'app-elevated'} font-extrabold text-xs">
+              ${p.notificationsEnabled ? '✓ Notificações Ativas' : 'Ativar Notificações'}
+            </button>
+          </div>
+          <p class="text-xs opacity-70 leading-relaxed app-elevated p-3">
+            <strong>Como funciona (sem servidor):</strong> Como este app roda 100% no seu navegador para máxima privacidade, as notificações funcionam enquanto a aba ou o app instalado (PWA) estiver aberto ou em segundo plano recente no sistema.
+          </p>
+        </section>
+
+        <!-- Backup JSON (Exportar / Importar) -->
+        <section class="app-card p-5 sm:p-6 space-y-4">
+          <div>
+            <h2 class="font-extrabold text-base">Backup & Portabilidade de Dados</h2>
+            <p class="text-xs opacity-70 mt-0.5">Exporte seus registros de peso, treinos e preços para guardar com segurança.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button onclick="exportBackupJSON()" class="btn-touch px-5 py-3 rounded-2xl app-elevated font-bold text-xs flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#B6F23A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Exportar Backup (.json)</span>
+            </button>
+
+            <label class="btn-touch px-5 py-3 rounded-2xl app-elevated font-bold text-xs flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 text-[#FF8A3D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Importar Backup (.json)</span>
+              <input type="file" accept="application/json" onchange="importBackupJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ============================================================================
+       INTERAÇÕES DE DIETA, TREINO, PROGRESSO E MODAIS
+       ============================================================================ */
+    function toggleMealDone(mealId) {
+      const todayLog = ensureTodayLog();
+      const idx = todayLog.completedMeals.indexOf(mealId);
+      if (idx >= 0) {
+        todayLog.completedMeals.splice(idx, 1);
+        showToast('Refeição desmarcada.');
+      } else {
+        todayLog.completedMeals.push(mealId);
+        showToast('Refeição concluída! +1 passo rumo aos 55 kg.', 'success');
+      }
+      saveState();
+      render();
+    }
+
+    function toggleWorkoutDoneToday() {
+      const todayLog = ensureTodayLog();
+      todayLog.workoutCompleted = !todayLog.workoutCompleted;
+      saveState();
+      showToast(todayLog.workoutCompleted ? 'Treino concluído! Bom descanso e pós-treino.' : 'Treino desmarcado.', 'success');
+      render();
+    }
+
+    function addWater(ml) {
+      const todayLog = ensureTodayLog();
+      todayLog.waterMl += ml;
+      saveState();
+      showToast(`+${ml} ml de água registrados (${(todayLog.waterMl / 1000).toFixed(2)} L).`);
+      render();
+    }
+
+    function toggleCreatine() {
+      const todayLog = ensureTodayLog();
+      todayLog.creatineTaken = !todayLog.creatineTaken;
+      saveState();
+      showToast(todayLog.creatineTaken ? 'Creatina (3–5g) marcada hoje!' : 'Creatina desmarcada.', 'success');
+      render();
+    }
+
+    function selectDietDay(dayIdx) {
+      state.selectedDietDay = dayIdx;
+      saveState();
+      render();
+    }
+
+    function toggleWeekOneMode() {
+      state.weekOneMode = !state.weekOneMode;
+      saveState();
+      showToast(state.weekOneMode ? 'Modo Semana 1 ativado (-25% carboidrato e sem óleo).' : 'Porções padrão (~3.000 kcal) restauradas.');
+      render();
+    }
+
+    function openMealDetailModal(mealId, variationCode) {
+      const meal = state.meals.find(m => m.id === mealId);
+      if (!meal) return;
+      const vData = meal.variations[variationCode];
+      const items = getMealDisplayItems(meal, variationCode);
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-[#B6F23A]">${meal.time} • Cardápio ${variationCode}</span>
+              <h3 class="text-xl font-extrabold mt-0.5">${meal.title}</h3>
+            </div>
+            <button onclick="closeModal()" class="btn-touch p-2 rounded-xl app-elevated">✕</button>
+          </div>
+
+          <div class="app-elevated p-4 space-y-2">
+            <span class="text-xs font-bold uppercase opacity-65 block">Alimentos da Refeição</span>
+            <ul class="space-y-1.5 text-sm">
+              ${items.map(i => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#B6F23A]"></span><span>${i}</span></li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="app-elevated p-4 space-y-1.5">
+            <span class="text-xs font-bold uppercase text-[#FF8A3D] block">Porções & Preparo (Gastrite Leve)</span>
+            <p class="text-sm leading-relaxed opacity-90">${vData.portions}</p>
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <button onclick="closeModal(); openSwapModal('${meal.id}', '${variationCode}')" class="btn-touch flex-1 py-3 rounded-2xl app-elevated font-bold text-xs">
+              Trocar Alimento
+            </button>
+            <button onclick="closeModal()" class="btn-touch flex-1 py-3 rounded-2xl bg-[#B6F23A] text-[#0F1115] font-extrabold text-xs">
+              Entendi
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openSwapModal(mealId, variationCode) {
+      const meal = state.meals.find(m => m.id === mealId);
+      if (!meal) return;
+      const vData = meal.variations[variationCode];
+      const mealMins = parseTimeMinutes(meal.time);
+      const isWorkHour = mealMins >= parseTimeMinutes(state.profile.workStart) && mealMins <= parseTimeMinutes(state.profile.workEnd);
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-[#FF8A3D]">Substituição Segura • ${meal.time}</span>
+              <h3 class="text-xl font-extrabold mt-0.5">Trocar em ${meal.title}</h3>
+            </div>
+            <button onclick="closeModal()" class="btn-touch p-2 rounded-xl app-elevated">✕</button>
+          </div>
+
+          <p class="text-xs opacity-75">
+            Opções filtradas para seus gostos, sem macaxeira, fígado, aveia, cebola, azeitona ou cuscuz${isWorkHour ? ' e <strong>sem ovo no horário de trabalho</strong>' : ''}.
+          </p>
+
+          <div class="space-y-2">
+            ${vData.swaps.map((swapText, i) => `
+              <button onclick="applyMealSwap('${meal.id}', '${variationCode}', '${swapText.replace(/'/g, "\\'")}')"
+                class="btn-touch w-full p-3.5 rounded-2xl app-elevated hover:border-[#B6F23A] text-left text-sm font-semibold flex items-center justify-between gap-2">
+                <span>${swapText}</span>
+                <span class="text-xs font-extrabold text-[#B6F23A] shrink-0">Escolher →</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <form onsubmit="applyCustomMealSwap(event, '${meal.id}', '${variationCode}', ${isWorkHour})" class="pt-3 border-t space-y-2" style="border-color: var(--border-subtle);">
+            <label class="text-xs font-bold block">Ou digite uma troca personalizada:</label>
+            <div class="flex gap-2">
+              <input type="text" name="customText" required placeholder="Ex: 200g arroz + 100g peixe..."
+                class="flex-1 px-3 py-2.5 rounded-xl app-elevated text-sm focus:outline-none focus:ring-2 focus:ring-[#B6F23A]" />
+              <button type="submit" class="btn-touch px-4 py-2.5 rounded-xl bg-[#B6F23A] text-[#0F1115] font-extrabold text-xs">
+                Salvar
+              </button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function applyMealSwap(mealId, variationCode, swapText) {
+      state.customSwaps[`${variationCode}_${mealId}`] = swapText;
+      saveState();
+      closeModal();
+      showToast('Substituição aplicada ao cardápio!', 'success');
+      render();
+    }
+
+    function applyCustomMealSwap(event, mealId, variationCode, isWorkHour) {
+      event.preventDefault();
+      const val = event.target.customText.value.trim();
+      const lower = val.toLowerCase();
+
+      const blocked = FORBIDDEN_FOODS.find(f => lower.includes(f));
+      if (blocked) {
+        showToast(`Alimento bloqueado (${blocked}): evitado por preferência ou gastrite.`, 'warning');
+        return;
+      }
+      if (isWorkHour && (lower.includes('ovo') || lower.includes('ovos'))) {
+        showToast('Regra do trabalho: evite ovo entre 08:00 e 17:24.', 'warning');
+        return;
+      }
+      applyMealSwap(mealId, variationCode, val);
+    }
+
+    function resetMealSwap(mealId, variationCode) {
+      delete state.customSwaps[`${variationCode}_${mealId}`];
+      saveState();
+      showToast('Refeição original restaurada.');
+      render();
+    }
+
+    function openEditMealTimeModal(mealId) {
+      const meal = state.meals.find(m => m.id === mealId);
+      if (!meal) return;
+      openModal(`
+        <form onsubmit="saveMealTime(event, '${mealId}')" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold">Horário: ${meal.title}</h3>
+            <button type="button" onclick="closeModal()" class="btn-touch p-2 rounded-xl app-elevated">✕</button>
+          </div>
+          <input type="time" name="newTime" value="${meal.time}" required class="w-full px-4 py-3 rounded-2xl app-elevated text-lg font-extrabold tabular-nums" />
+          <button type="submit" class="btn-touch w-full py-3 rounded-2xl bg-[#B6F23A] text-[#0F1115] font-extrabold text-sm">
+            Atualizar Horário
+          </button>
+        </form>
+      `);
+    }
+
+    function saveMealTime(event, mealId) {
+      event.preventDefault();
+      const meal = state.meals.find(m => m.id === mealId);
+      if (meal) {
+        meal.time = event.target.newTime.value;
+        saveState();
+        closeModal();
+        showToast('Horário atualizado!', 'success');
+        render();
+      }
+    }
+
+    /* Lista de Compras */
+    function toggleShoppingItem(idx) {
+      state.shopping[idx].checked = !state.shopping[idx].checked;
+      saveState();
+      render();
+    }
+
+    function updateShoppingPrice(idx, val) {
+      state.shopping[idx].price = Math.max(0, parseFloat(val) || 0);
+      saveState();
+      render();
+    }
+
+    function resetShoppingChecks() {
+      state.shopping.forEach(i => i.checked = false);
+      saveState();
+      showToast('Lista de compras pronta para a nova semana.');
+      render();
+    }
+
+    /* Treino e Séries */
+    function selectWorkoutDay(dayIdx) {
+      state.selectedWorkoutDay = dayIdx;
+      saveState();
+      render();
+    }
+
+    function updateSetLog(logKey, setIdx, field, val) {
+      if (!state.activeWorkoutLogs[logKey]) return;
+      state.activeWorkoutLogs[logKey][setIdx][field] = Math.max(0, parseFloat(val) || 0);
+      saveState();
+    }
+
+    function toggleSetDone(exId, logKey, setIdx) {
+      const sets = state.activeWorkoutLogs[logKey];
+      if (!sets) return;
+      sets[setIdx].done = !sets[setIdx].done;
+
+      // Atualiza lastSets do exercício se concluído
+      if (sets[setIdx].done) {
+        const w = state.workouts[state.selectedWorkoutDay];
+        const ex = w.exercises.find(e => e.id === exId);
+        if (ex) {
+          ex.lastSets[setIdx] = { kg: sets[setIdx].kg, reps: sets[setIdx].reps };
+        }
+        // Inicia cronômetro de descanso automaticamente (90s)
+        startRestTimer(90);
+      }
+
+      saveState();
+      render();
+    }
+
+    function openEditWorkoutTimeModal(dayIdx) {
+      const w = state.workouts[dayIdx];
+      openModal(`
+        <form onsubmit="saveWorkoutTime(event, ${dayIdx})" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold">Horário de Treino (${w.dayName})</h3>
+            <button type="button" onclick="closeModal()" class="btn-touch p-2 rounded-xl app-elevated">✕</button>
+          </div>
+          <input type="time" name="newTime" value="${w.time}" required class="w-full px-4 py-3 rounded-2xl app-elevated text-lg font-extrabold tabular-nums" />
+          <button type="submit" class="btn-touch w-full py-3 rounded-2xl bg-[#B6F23A] text-[#0F1115] font-extrabold text-sm">
+            Salvar Horário
+          </button>
+        </form>
+      `);
+    }
+
+    function saveWorkoutTime(event, dayIdx) {
+      event.preventDefault();
+      state.workouts[dayIdx].time = event.target.newTime.value;
+      saveState();
+      closeModal();
+      showToast('Horário de fim de semana atualizado!', 'success');
+      render();
+    }
+
+    /* Cronômetro de Descanso */
+    let restTimerInterval = null;
+    let restSecondsLeft = 0;
+
+    function openRestTimerModal() {
+      openModal(`
+        <div class="space-y-4 text-center">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold">Cronômetro de Descanso</h3>
+            <button onclick="closeModal()" class="btn-touch p-2 rounded-xl app-elevated">✕</button>
+          </div>
+          <p class="text-xs opacity-75">Escolha o tempo ideal entre séries para recuperação de força:</p>
+          <div class="grid grid-cols-3 gap-3">
+            <button onclick="startRestTimer(60); closeModal()" class="btn-touch py-4 rounded-2xl app-elevated font-extrabold text-base hover:border-[#FF8A3D]">60s</button>
+            <button onclick="startRestTimer(90); closeModal()" class="btn-touch py-4 rounded-2xl bg-[#FF8A3D] text-[#0F1115] font-extrabold text-base">90s</button>
+            <button onclick="startRestTimer(120); closeModal()" class="btn-touch py-4 rounded-2xl app-elevated font-extrabold text-base hover:border-[#FF8A3D]">120s</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function startRestTimer(seconds) {
+      clearInterval(restTimerInterval);
+      restSecondsLeft = seconds;
+      const bar = document.getElementById('floating-timer-bar');
+      bar.classList.remove('hidden');
+      updateRestTimerUI();
+
+      restTimerInterval = setInterval(() => {
+        restSecondsLeft--;
+        if (restSecondsLeft <= 0) {
+          clearInterval(restTimerInterval);
+          restSecondsLeft = 0;
+          updateRestTimerUI();
+          showToast('Descanso concluído! Próxima série.', 'success');
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          setTimeout(() => stopRestTimer(), 2500);
+        } else {
+          updateRestTimerUI();
+        }
+      }, 1000);
+    }
+
+    function adjustRestTimer(delta) {
+      restSecondsLeft = Math.max(5, restSecondsLeft + delta);
+      updateRestTimerUI();
+    }
+
+    function stopRestTimer() {
+      clearInterval(restTimerInterval);
+      document.getElementById('floating-timer-bar').classList.add('hidden');
+      const badge = document.getElementById('header-timer-badge');
+      if (badge) badge.textContent = 'Timer';
+    }
+
+    function updateRestTimerUI() {
+      const mins = String(Math.floor(restSecondsLeft / 60)).padStart(2, '0');
+      const secs = String(restSecondsLeft % 60).padStart(2, '0');
+      const formatted = `${mins}:${secs}`;
+      const disp = document.getElementById('floating-timer-display');
+      const badge = document.getElementById('header-timer-badge');
+      if (disp) disp.textContent = formatted;
+      if (badge) badge.textContent = formatted;
+    }
+
+    /* Progresso: Peso, Medidas e Fotos */
+    function openAddWeightModal() {
+      const currentW = getLatestWeight();
+      openModal(`
+        <form onsubmit="saveNewWeight(event)" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold">Registrar Peso Semanal</h3>
+            <button type="button" onclick="closeModal()" class="btn-touch p-2 rounded-xl app-elevated">✕</button>
+          </div>
+          <div>
+            <label class="text-xs font-semibold opacity-70 block mb-1">Peso em jejum (kg)</label>
+            <input type="number" step="0.1" min="35" max="100" name="weight" value="${currentW}" required
+              class="w-full px-4 py-3 rounded-2xl app-elevated text-xl font-extrabold tabular-nums" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold opacity-70 block mb-1">Observação (opcional)</label>
+            <input type="text" name="note" placeholder="Ex: Sem 4 • Estômago leve, treinos 100%"
+              class="w-full px-4 py-2.5 rounded-2xl app-elevated text-sm" />
+          </div>
+          <button type="submit" class="btn-touch w-full py-3 rounded-2xl bg-[#B6F23A] text-[#0F1115] font-extrabold text-sm">
+            Salvar Registro
+          </button>
+        </form>
+      `);
+    }
+
+    function saveNewWeight(event) {
+      event.preventDefault();
+      const weight = parseFloat(event.target.weight.value);
+      const note = event.target.note.value.trim();
+      const label = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+      state.progress.weights.push({ date: label, weight, note });
+      saveState();
+      closeModal();
+      showToast(`Peso ${weight.toFixed(1)} kg registrado!`, 'success');
+      render();
+    }
+
+    function openAddMeasurementModal() {
+      const last = state.progress.measurements[state.progress.measurements.length - 1] || { chest: 82, arm: 26, waist: 66 };
+      openModal(`
+        <form onsubmit="saveNewMeasurement(event)" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold">Registrar Medidas (cm)</h3>
+            <button type="button" onclick="closeModal()" class="btn-touch p-2 rounded-xl app-elevated">✕</button>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="text-xs font-semibold opacity-70 block mb-1">Peito (cm)</label>
+              <input type="number" step="0.1" name="chest" value="${last.chest}" required class="w-full px-3 py-2.5 rounded-xl app-elevated font-bold tabular-nums" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold opacity-70 block mb-1">Braço (cm)</label>
+              <input type="number" step="0.1" name="arm" value="${last.arm}" required class="w-full px-3 py-2.5 rounded-xl app-elevated font-bold tabular-nums" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold opacity-70 block mb-1">Cintura (cm)</label>
+              <input type="number" step="0.1" name="waist" value="${last.waist}" required class="w-full px-3 py-2.5 rounded-xl app-elevated font-bold tabular-nums" />
+            </div>
+          </div>
+          <button type="submit" class="btn-touch w-full py-3 rounded-2xl bg-[#B6F23A] text-[#0F1115] font-extrabold text-sm">
+            Salvar Medidas
+          </button>
+        </form>
+      `);
+    }
+
+    function saveNewMeasurement(event) {
+      event.preventDefault();
+      const chest = parseFloat(event.target.chest.value);
+      const arm = parseFloat(event.target.arm.value);
+      const waist = parseFloat(event.target.waist.value);
+      const dateLabel = `${new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} (${getLatestWeight().toFixed(1)} kg)`;
+      state.progress.measurements.push({ date: dateLabel, chest, arm, waist });
+      saveState();
+      closeModal();
+      showToast('Medidas corporais atualizadas!', 'success');
+      render();
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          // Redimensiona via canvas para economizar localStorage
+          const canvas = document.createElement('canvas');
+          const maxDim = 480;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL('image/jpeg', 0.72);
+          const label = `${new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} • ${getLatestWeight().toFixed(1)} kg`;
+          state.progress.photos.push({ label, dataUrl: compressed });
+          saveState();
+          showToast('Foto adicionada com segurança!', 'success');
+          render();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function deletePhoto(idx) {
+      state.progress.photos.splice(idx, 1);
+      saveState();
+      showToast('Foto removida.');
+      render();
+    }
+
+    /* Perfil, Notificações & Backup */
+    function saveProfileForm(event) {
+      event.preventDefault();
+      const fd = new FormData(event.target);
+      state.profile.age = Number(fd.get('age'));
+      state.profile.heightCm = Number(fd.get('heightCm'));
+      state.profile.targetWeight = Number(fd.get('targetWeight'));
+      state.profile.wakeTime = fd.get('wakeTime');
+      state.profile.sleepTime = fd.get('sleepTime');
+      state.profile.budgetMonthly = Number(fd.get('budgetMonthly'));
+      state.profile.workStart = fd.get('workStart');
+      state.profile.workEnd = fd.get('workEnd');
+      state.profile.likes = fd.get('likes');
+      state.profile.restrictions = fd.get('restrictions');
+      saveState();
+      showToast('Perfil e preferências salvos!', 'success');
+      render();
+    }
+
+    async function requestBrowserNotifications() {
+      if (!('Notification' in window)) {
+        showToast('Este navegador não suporta notificações nativas.', 'warning');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        state.profile.notificationsEnabled = true;
+        saveState();
+        new Notification('Forja 55 • Lembretes Ativados!', {
+          body: 'Você receberá alertas nas próximas refeições e horários de treino.'
+        });
+        showToast('Notificações ativadas!', 'success');
+      } else {
+        state.profile.notificationsEnabled = false;
+        saveState();
+        showToast('Permissão de notificação negada no navegador.', 'warning');
+      }
+      render();
+    }
+
+    function exportBackupJSON() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `forja55-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Arquivo de backup exportado!', 'success');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported.profile || !imported.meals) throw new Error('Formato inválido');
+          state = imported;
+          saveState();
+          applyTheme();
+          render();
+          showToast('Backup restaurado com sucesso!', 'success');
+        } catch (err) {
+          showToast('Arquivo JSON inválido.', 'warning');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* Utilitários de Modal e Toast */
+    function openModal(html) {
+      document.getElementById('app-modal-body').innerHTML = html;
+      document.getElementById('app-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('app-modal').classList.add('hidden');
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const accent = type === 'success' ? 'border-[#B6F23A]' : type === 'warning' ? 'border-[#FF8A3D]' : 'border-white/15';
+      el.className = `app-card px-4 py-3 text-xs font-bold shadow-xl border-l-4 ${accent} view-enter`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 200ms ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    /* Verificador periódico de lembretes (a cada 60 segundos) */
+    setInterval(() => {
+      if (!state.profile.notificationsEnabled || !('Notification' in window) || Notification.permission !== 'granted') return;
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const mealMatch = state.meals.find(m => m.time === hhmm);
+      if (mealMatch) {
+        new Notification(`Forja 55 • ${mealMatch.title} (${hhmm})`, {
+          body: 'Hora de nutrir o corpo para bater a meta dos 55 kg!'
+        });
+      }
+      const workoutToday = state.workouts[now.getDay()];
+      if (workoutToday && !workoutToday.isRest && workoutToday.time === hhmm) {
+        new Notification(`Forja 55 • Hora do Treino (${hhmm})`, {
+          body: `${workoutToday.title} — Foco total na execução!`
+        });
+      }
+    }, 60000);
+
+    /* ============================================================================
+       SUPORTE PWA OFFLINE (MANIFEST & SERVICE WORKER DINÂMICOS)
+       ============================================================================ */
+    function registerInlinePWA() {
+      try {
+        const manifest = {
+          name: 'Forja 55 — Dieta & Hipertrofia',
+          short_name: 'Forja 55',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#0F1115',
+          theme_color: '#0F1115',
+          icons: [{
+            src: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0F1115"/><rect x="16" y="16" width="160" height="160" rx="32" fill="#B6F23A"/><text x="96" y="118" font-family="sans-serif" font-weight="900" font-size="76" text-anchor="middle" fill="#0F1115">55</text></svg>'),
+            sizes: '192x192',
+            type: 'image/svg+xml'
+          }]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(link);
+
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+          const swCode = `
+            const CACHE = 'forja55-v1';
+            self.addEventListener('install', e => self.skipWaiting());
+            self.addEventListener('activate', e => self.clients.claim());
+            self.addEventListener('fetch', e => {
+              e.respondWith(
+                fetch(e.request).then(res => {
+                  const copy = res.clone();
+                  caches.open(CACHE).then(c => c.put(e.request, copy));
+                  return res;
+                }).catch(() => caches.match(e.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    /* Inicialização */
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      render();
+      registerInlinePWA();
+    });
+  </script>
+</body>
+</html>
